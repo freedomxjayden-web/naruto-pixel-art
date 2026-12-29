@@ -10,7 +10,7 @@ import { renderProjectile, renderParticlesAndOverlay } from '../src/render/vfx';
 import { createBattleState } from '../src/engine/gameLoop';
 import { preloadAllAssets } from '../src/render/assets';
 import { updateNarutoSkill1, updateNarutoNormalAttack } from '../src/characters/narutoSixPaths';
-import { updateSasukeNormalAttack } from '../src/characters/sasukeRinnegan';
+import { startNormal, updateNormal, NORMAL_MOVES } from '../src/characters/normalMoves';
 import type { FighterState, Projectile } from '../src/engine/types';
 
 const root = process.cwd();
@@ -94,13 +94,12 @@ async function main() {
   // Check the real unchanged hit/spawn code against the authored release pose.
   const n = state.p1, s = state.p2;
   n.x = 100; s.x = 1100;
-  for (const [f, update] of [[n, updateNarutoNormalAttack], [s, updateSasukeNormalAttack]] as const) {
-    f.state = 'attack'; f.comboStep = 1; f.stateDuration = .23;
-    f.moveHitApplied = false; f.stateTimer = .0749; update(state, f);
-    assert.equal(f.moveHitApplied, false);
-    f.stateTimer = .075; update(state, f); assert.equal(f.moveHitApplied, true);
-    if (f.charId === 'sasuke') assert.equal(representativePose(f,.075)?.index,4);
-    else assert.equal(pickSpriteFrame(getCharacterSprites('naruto')!,f),getCharacterSprites('naruto')!.a1[2]);
+  for (const f of [n,s]) {
+    f.state='idle';f.comboStep=0;f.comboWindow=0;startNormal(state,f);
+    const contact=NORMAL_MOVES[f.charId][0].hits[0].at;
+    f.stateTimer=contact-.001;updateNormal(state,f);assert.equal(f.moveHitApplied,false);
+    f.stateTimer=contact;updateNormal(state,f);assert.equal(f.moveHitApplied,true);
+    assert.equal(pickSpriteFrame(getCharacterSprites(f.charId)!,f),getCharacterSprites(f.charId)!.a1[2]);
   }
   n.state = 'skill1'; n.currentMoveId = 'naruto_s1_hold_magnet'; n.stateDuration = .48;
   n.moveHitApplied = false; n.stateTimer = .1599;

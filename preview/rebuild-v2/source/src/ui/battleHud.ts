@@ -1,3 +1,5 @@
+import { BRANCH_NAMES } from '../characters/branchCombat';
+import { trySubstitution } from '../engine/combat';
 import { BEAST_STYLE_INFO, getNarutoSkillLabels } from '../characters/narutoSixPaths';
 import { getSasukeSkillLabels } from '../characters/sasukeRinnegan';
 import { SCROLL_META } from '../characters/scrolls';
@@ -155,6 +157,8 @@ export class BattleHudController {
             <div class="practice-row"><button class="tool-mini-btn" id="prac-inspect-pause">暫停動作</button><button class="tool-mini-btn" id="prac-step">逐格 +1</button></div>
             <div class="practice-row"><label><input type="checkbox" checked id="prac-inputs" /> 顯示輸入及動作</label></div>
             <div class="practice-row"><label><input type="checkbox" id="prac-hitbox" /> 顯示攻擊判定框</label></div>
+            <div class="practice-row"><select class="practice-select" id="prac-branch">${BRANCH_NAMES[state.p1.charId].map((name,index)=>`<option value="${index}">${name}</option>`).join('')}</select></div>
+            <div class="practice-row"><button class="tool-mini-btn" id="prac-branch-cast">測試分支</button><button class="tool-mini-btn" id="prac-close">近身重置</button><button class="tool-mini-btn" id="prac-foe-sub">對手替身</button></div>
             <output id="prac-inspection" class="practice-inspection"></output>
             <div style="display:flex;gap:4px;margin-top:4px;">
               <button class="tool-mini-btn" id="prac-reset" style="flex:1;">重置站位</button>
@@ -245,19 +249,26 @@ export class BattleHudController {
 
   private bindControls(state: BattleState) {
     // Support BOTH Tap & Hold on mobile/mouse skill wheel!
+    const pointerOwners=new Map<ActionButton,number>();
     this.root.querySelectorAll<HTMLButtonElement>('.skill-btn').forEach((btn) => {
       const action = btn.dataset.act as ActionButton;
       btn.addEventListener('pointerdown', (e) => {
         e.preventDefault();
+        if(pointerOwners.has(action))return;
+        pointerOwners.set(action,e.pointerId);
         btn.setPointerCapture(e.pointerId);
         this.input.beginPress(action,e.timeStamp/1000);
       });
       btn.addEventListener('pointerup', (e) => {
+        if(pointerOwners.get(action)!==e.pointerId)return;
+        pointerOwners.delete(action);
         e.preventDefault();
         const target = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLButtonElement>('.skill-btn');
         this.input.finishGesture(action, (target?.dataset.act as ActionButton) ?? null,e.timeStamp/1000);
       });
-      btn.addEventListener('pointercancel', () => this.input.cancelPress(action));
+      const cancelPointer=(e:PointerEvent)=>{if(pointerOwners.get(action)!==e.pointerId)return;pointerOwners.delete(action);this.input.cancelPress(action);};
+      btn.addEventListener('pointercancel',cancelPointer);
+      btn.addEventListener('lostpointercapture',cancelPointer);
     });
 
     this.muteBtn.addEventListener('click', () => {
@@ -323,6 +334,20 @@ export class BattleHudController {
         if (arrow) arrow.textContent = this.practiceCollapsed ? '▸' : '▾';
       });
 
+      this.root.querySelector('#prac-branch-cast')?.addEventListener('click',()=>{
+        const select=this.root.querySelector<HTMLSelectElement>('#prac-branch');
+        const index=Number(select?.value??0);
+        const action=index===7?'ultimate':index>=3&&index<6?'skill2':'skill1';
+        const variant=index===6?'combo':index%3===1?'hold':index%3===2?'slide':'tap';
+        this.input.triggerAction(action,variant==='hold',variant);
+      });
+      this.root.querySelector('#prac-close')?.addEventListener('click',()=>{
+        this.cb.onResetPositions();state.p1.x=440;state.p2.x=530;state.p1.orbs=4;state.p2.orbs=4;
+      });
+      this.root.querySelector('#prac-foe-sub')?.addEventListener('click',()=>{
+        const ok=trySubstitution(state,state.p2);
+        const button=this.root.querySelector('#prac-foe-sub');if(button)button.textContent=ok?'已替身':'當前不可替';
+      });
       this.root.querySelector('#prac-speed')?.addEventListener('change',(e)=> {state.practice.speed=Number((e.target as HTMLSelectElement).value);});
       this.root.querySelector('#prac-inspect-pause')?.addEventListener('click',(e)=> {
         state.practice.inspectionPaused=!state.practice.inspectionPaused;
@@ -364,12 +389,12 @@ export class BattleHudController {
       if(output){
         output.hidden=!state.practice.showInputs;
         const f=state.p1, held=(['attack','skill1','skill2','sub'] as ActionButton[]).filter(a=>this.input.isActionPressed(a));
-        output.textContent=`輸入 ${held.join('+')||'—'}\n動作 ${f.state==='attack'||f.state==='skill1'||f.state==='skill2'||f.state==='ultimate'?f.currentMoveId:f.state} · ${Math.floor(f.stateTimer*60)}f\n連擊 ${f.hitCount} / ${f.comboDamage} 傷害\n上次 ${f.lastComboHits}擊 ${f.lastComboDamage}傷害 ${f.lastComboDuration.toFixed(2)}秒`;
+        output.textContent=`輸入 ${held.join('+')||'—'}\n動作 ${f.state==='attack'||f.state==='skill1'||f.state==='skill2'||f.state==='ultimate'?f.currentMoveId:f.state} · ${Math.floor(f.stateTimer*60)}f\n連擊 ${f.hitCount} / ${f.comboDamage} 傷害\n對手 ${state.p2.state} · 抓取${Math.max(0,state.p2.grabbedUntil-state.timeElapsed).toFixed(2)}s\n冷卻 ${f.skill1Cd.toFixed(1)}/${f.skill2Cd.toFixed(1)} · 奧義${f.orbs}\n上次 ${f.lastComboHits}擊 ${f.lastComboDamage}傷害 ${f.lastComboDuration.toFixed(2)}秒`;
       }
     }
     // Auto-hide practice panel during Cut-in banners so ZERO UI overlaps Cut-in art!
     if (this.practicePanel) {
-      this.practicePanel.classList.toggle('cutin-hidden', state.cutin !== null);
+      this.practicePanel.classList.toggle('cutin-hidden', state.cutin !== null && !state.practice.inspectionPaused);
     }
 
     this.updateFighterTop(

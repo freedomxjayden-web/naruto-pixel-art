@@ -1,3 +1,4 @@
+import { updateGrabs } from './grab';
 import { normalCanCancel, startNormal, updateNormal } from '../characters/normalMoves';
 import { castBranch, updateBranch } from '../characters/branchCombat';
 import {
@@ -142,7 +143,7 @@ function createFighter(
     moveHitApplied: false,
     moveSubFlags: {},
 
-    comboStartedAt: 0, lastComboHits: 0, lastComboDamage: 0, lastComboDuration: 0, comboDamage: 0, reaction: 'body', turnTimer: 0, grabbedUntil: 0,
+    comboStartedAt: 0, lastComboHits: 0, lastComboDamage: 0, lastComboDuration: 0, comboDamage: 0, reaction: 'body', turnTimer: 0, grabbedUntil: 0, grabbedBy: null, grabMoveId: '', grabOffset: 0, skillRootX: 0, skillRootY: 0,
     hitCount: 0,
     hitCounterTimer: 0,
     hitFlashTimer: 0,
@@ -218,6 +219,7 @@ export function resetRound(state: BattleState) {
   state.particles = [];
   state.damageNumbers = [];
   state.cutin = null;
+  state.debugHitboxes=[];state.hitstopTimer=0;state.slowMoTimer=0;state.ultimateFreezeTimer=0;state.impactFrameTimer=0;state.flashAlpha=0;state.trauma=0;
   state.roundTimer = 60;
   state.phase = 'intro';
   state.phaseTimer = 1.35;
@@ -375,14 +377,16 @@ export class BattleSimulation {
     this.updateFighter(state, state.p1, dt);
     this.updateFighter(state, state.p2, dt);
 
+
+    // 4. Update projectiles, beam clashes & Preta Path/Shield absorbs
+    this.updateProjectiles(state, dt);
+    updateGrabs(state);
     for(const victim of [state.p1,state.p2]) {
       if(['idle','move','wakeup','dead'].includes(victim.state) || victim.invincibleTimer>0) {
         endCombo(getOpponent(state,victim.id),state.timeElapsed);
       }
     }
 
-    // 4. Update projectiles, beam clashes & Preta Path/Shield absorbs
-    this.updateProjectiles(state, dt);
 
     // 5. Update visuals
     this.updateVisualsOnly(state, dt);
@@ -599,6 +603,8 @@ export class BattleSimulation {
       }
     }
 
+    updateGrabs(state);
+
     // Active move updates
     if (f.currentMoveId.startsWith('v2_') && ['skill1', 'skill2', 'ultimate'].includes(f.state)) {
       updateBranch(state, f);
@@ -624,7 +630,7 @@ export class BattleSimulation {
         f.state === 'hitstun' ||
         f.state === 'knockdown' ||
         f.state === 'wakeup') &&
-      f.stateTimer >= f.stateDuration
+      f.stateTimer >= f.stateDuration && f.grabbedUntil<=state.timeElapsed
     ) {
       if (f.state === 'attack' && f.queuedAttack && f.moveSubFlags.confirmed) {
         startNormal(state, f);
@@ -677,7 +683,7 @@ export class BattleSimulation {
       });
     }
 
-    updateFighterPhysics(f, dt, state);
+    if(f.grabbedUntil<=state.timeElapsed) updateFighterPhysics(f, dt, state);
 
     for (let i = f.afterimages.length - 1; i >= 0; i--) {
       f.afterimages[i].alpha -= dt * 3.2;
@@ -766,6 +772,7 @@ export class BattleSimulation {
           protectionAdd: p.protectionAdd,
           orbGain: p.orbOnHit && !p.orbGranted ? 1 : 0,
           breakArmor: p.breakArmor,
+          isUltimate: p.isUltimate,
           applyBurn: p.applyBurn,
           applySlow: p.applySlow,
           applySubSeal: p.applySubSeal,

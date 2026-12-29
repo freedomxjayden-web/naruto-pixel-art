@@ -235,19 +235,14 @@ class NarutoPixelGameApp {
       onShowMovelist: () => this.showMovelistModal(),
       onResetPositions: () => {
         if (!this.battleState) return;
-        this.battleState.p1.x = ARENA_WIDTH * 0.34;
-        this.battleState.p1.y = 425;
-        this.battleState.p1.z = 0;
-        this.battleState.p2.x = ARENA_WIDTH * 0.62;
-        this.battleState.p2.y = 425;
-        this.battleState.p2.z = 0;
-        this.battleState.p2.hp = this.battleState.p2.maxHp;
-        for(const f of [this.battleState.p1,this.battleState.p2]) {
-          f.state='idle';f.stateTimer=0;f.stateDuration=0;f.vx=f.vy=f.vz=0;
-          f.protection=0;f.invincibleTimer=0;f.hitCount=0;f.comboDamage=0;f.comboWindow=0;
-          f.queuedAttack=false;f.currentMoveId='';f.moveSubFlags={};
-        }
-        this.battleState.projectiles=[];this.battleState.hitstopTimer=0;
+        const fresh=createBattleState(this.battleState.config);
+        this.battleState.p1=fresh.p1;this.battleState.p2=fresh.p2;
+        this.battleState.projectiles=[];this.battleState.logs=[];this.battleState.particles=[];
+        this.battleState.damageNumbers=[];this.battleState.debugHitboxes=[];this.battleState.cutin=null;
+        this.battleState.hitstopTimer=0;this.battleState.slowMoTimer=0;
+        this.battleState.ultimateFreezeTimer=0;this.battleState.impactFrameTimer=0;
+        this.battleState.flashAlpha=0;this.battleState.trauma=0;
+        this.input.reset();
       },
     });
 
@@ -257,6 +252,7 @@ class NarutoPixelGameApp {
 
   private showMovelistModal() {
     if (!this.battleState) return;
+    this.input.reset();
     this.battleState.paused = true;
     const isNaruto = this.battleState.p1.charId === 'naruto';
     const html = `<b>短按／長按300ms放手／由技能滑到普攻</b><br/>
@@ -287,6 +283,7 @@ class NarutoPixelGameApp {
 
   private togglePause() {
     if (!this.battleState || this.battleState.phase === 'match_over') return;
+    this.input.reset();
     this.battleState.paused = !this.battleState.paused;
     if (this.battleState.paused) {
       this.showModal(

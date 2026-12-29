@@ -67,6 +67,7 @@ export class InputManager {
   }
 
   private handleKeyDown(e: KeyboardEvent) {
+    if(e.target instanceof HTMLElement && e.target.closest('input,select,textarea,[contenteditable=true]'))return;
     if (e.code === 'Escape' || e.code === 'KeyP') {
       if (!e.repeat && this.onPauseToggle) this.onPauseToggle();
       return;
@@ -98,6 +99,7 @@ export class InputManager {
   }
 
   public beginPress(action: ActionButton, eventTime?: number) {
+    if(this.heldActions.has(action))return;
     if (action === 'attack') {
       const origin = (['skill1', 'skill2'] as const).find(a => this.heldActions.has(a));
       if (origin) { this.finishGesture(origin, 'attack', eventTime); return; }
@@ -153,9 +155,9 @@ export class InputManager {
     else this.cancelPress(origin);
   }
 
-  public triggerAction(action: ActionButton, held = false) {
+  public triggerAction(action: ActionButton, held = false, variant?: ConsumedAction['variant']) {
     this.onAnyInput?.();
-    this.buffers[action] = { timer: 0.18, held };
+    this.buffers[action] = { timer: 0.18, held, variant };
   }
 
   public setJoystick(x: number, y: number) {

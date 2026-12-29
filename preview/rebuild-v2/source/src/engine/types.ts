@@ -173,6 +173,11 @@ export interface Fighter {
   reaction: 'high'|'body'|'low'|'slash';
   turnTimer: number;
   grabbedUntil: number;
+  grabbedBy: 'p1'|'p2'|null;
+  grabMoveId: string;
+  grabOffset: number;
+  skillRootX: number;
+  skillRootY: number;
   hitCount: number;
   hitCounterTimer: number;
   hitFlashTimer: number;
@@ -203,6 +208,8 @@ export interface HitSpec {
   protectionAdd: number;
   orbGain?: number;
   breakArmor?: boolean;
+  isGrab?: boolean;
+  isUltimate?: boolean;
   applyBurn?: number;
   applySlow?: number;
   applySubSeal?: number;

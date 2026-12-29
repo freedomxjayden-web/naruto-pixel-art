@@ -1,3 +1,4 @@
+import { branchDefinition, branchFrame } from '../characters/branchCombat';
 import type { Fighter, Projectile } from '../engine/types';
 import type { SpriteFrame } from './spriteSheet';
 
@@ -57,13 +58,9 @@ export function representativePose(f: Fighter, contact: number) {
     const i=Number(f.currentMoveId.split('_').at(-1));
     const name=i===6 ? f.charId==='naruto'?'07-naruto-combo':'08-sasuke-combo' : f.charId==='naruto' ? i<3?'03-naruto-s1':'04-naruto-s2' : i<3?'05-sasuke-s1':'06-sasuke-s2';
     const frames=poses.get(name);
-    if(frames){ const index=Math.min(7,Math.floor(f.stateTimer/f.stateDuration*8));return {name,index,frame:frames[index]}; }
+    if(frames){ const index=branchFrame(f);return {name,index,frame:frames[index]}; }
   }
-  if (['idle','move','hitstun','launched','knockdown','wakeup','dead'].includes(f.state)) {
-    const name=f.charId==='naruto'?'03-naruto-s1':'05-sasuke-s1'; const frames=poses.get(name);
-    if(frames) { const index=f.state==='move'?[1,5,1,6][Math.floor(f.animTime*10)%4]:f.state==='hitstun'?6:0; return {name,index,frame:frames[index]}; }
-  }
-  if(f.state==='attack') {
+  if(f.state==='attack' && !f.currentMoveId.startsWith('normal_')) {
     const name=f.charId==='naruto'?'03-naruto-s1':'05-sasuke-s1';const frames=poses.get(name);
     if(frames) {const index=Math.min(7,Math.floor(f.stateTimer/f.stateDuration*8));return {name,index,frame:frames[index]};}
   }
@@ -71,7 +68,7 @@ export function representativePose(f: Fighter, contact: number) {
   if (f.charId === 'naruto' && f.state === 'skill1' &&
     ['naruto_s1_hold_magnet', 'naruto_s1_p2_magnet', 'naruto_s1_p2_lava'].includes(f.currentMoveId)) {
     name = 'naruto_throw';
-  } else if (f.charId === 'sasuke') {
+  } else if (f.charId === 'sasuke' && !f.currentMoveId.startsWith('normal_')) {
     if (f.state === 'attack' && f.comboStep === 1) name = 'sasuke_slash';
     if ((f.state === 'attack' && f.comboStep === 2) || f.state === 'skill1') name = 'sasuke_chidori';
   }
@@ -104,10 +101,11 @@ export function drawHeldStudyEnergy(ctx: CanvasRenderingContext2D, f: Fighter, c
   const phase = Math.floor(f.animTime * 18) % 8;
   if(f.currentMoveId.startsWith('v2_') && ['skill1','skill2'].includes(f.state)) {
     const i=Number(f.currentMoveId.split('_').at(-1));
-    if(f.charId==='naruto' && i<3 && f.stateTimer>.13 && f.stateTimer<.5) drawEnergyFrame(ctx,'rasengan',phase,52,-56,i===1?86:50,i===1?86:50);
-    if(f.charId==='naruto' && i===4 && f.stateTimer>.13 && f.stateTimer<.5) drawEnergyFrame(ctx,'magnet_rasengan',phase,52,-56,58,58);
-    if(f.charId==='naruto' && i===3 && f.stateTimer>.1 && f.stateTimer<.29) drawEnergyFrame(ctx,'lava_shuriken',phase,10,-102,70,70);
-    if(f.charId==='sasuke' && i<3 && f.stateTimer>.13 && f.stateTimer<.5) drawEnergyFrame(ctx,'chidori_impact',phase,50,-56,i===1?110:65,65);
+    const def=branchDefinition(f);const contact=def?.contact??.3;const active=f.stateTimer>=contact*.45&&f.stateTimer<contact+.12;
+    if(f.charId==='naruto' && i<2 && active) drawEnergyFrame(ctx,'rasengan',phase,52,-56,i===1?86:50,i===1?86:50);
+    if(f.charId==='naruto' && i===4 && active) drawEnergyFrame(ctx,'magnet_rasengan',phase,52,-56,58,58);
+    if(f.charId==='naruto' && i===3 && f.stateTimer>.1 && f.stateTimer<contact) drawEnergyFrame(ctx,'lava_shuriken',phase,10,-102,70,70);
+    if(f.charId==='sasuke' && i<3 && active) drawEnergyFrame(ctx,'chidori_impact',phase,50,-56,i===1?110:65,65);
     return;
   }
   if (pose.name === 'naruto_throw' && pose.index < 4) {

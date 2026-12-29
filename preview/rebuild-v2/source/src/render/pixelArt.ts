@@ -1,3 +1,5 @@
+import { branchDefinition } from '../characters/branchCombat';
+import { normalFrame, normalMove } from '../characters/normalMoves';
 import { Fighter, KunaiMarker, MeditationClone, SubLog } from '../engine/types';
 import { CharacterSpriteSet, drawAnchoredFrame, getCharacterSprites, SpriteFrame } from './spriteSheet';
 import { drawHeldStudyEnergy, representativePose } from './moveArt';
@@ -36,7 +38,9 @@ function stridePhase(f: Fighter): number {
 
 /** Mirrors existing contact times; this only schedules pictures, never hits. */
 function contactTime(f: Fighter): number {
-  if (f.state === 'attack') return 0.075;
+  if (f.state === 'attack') return normalMove(f)?.hits[0].at ?? .075;
+  const branch=branchDefinition(f);
+  if(branch&&['skill1','skill2','ultimate'].includes(f.state))return branch.contact;
   if (f.state === 'ultimate') return f.charId === 'naruto' ? 0.42 : 0.44;
   const times: Record<string, number> = {
     naruto_s1_p1: 0.1, naruto_s1_hold_magnet: 0.16,
@@ -136,6 +140,13 @@ function computeAnimePose(f: Fighter): AnimePoseTransform {
 }
 
 export function pickSpriteFrame(set: CharacterSpriteSet, f: Fighter): SpriteFrame | null {
+  if(f.state==='attack' && normalMove(f)) {
+    const clips=[set.a1,set.a2,set.a3,set.a4,set.a5];const frames=clips[f.comboStep-1];
+    const authored=normalFrame(f);
+    // Existing reference atlas has five poses; contact frame remains pose 2.
+    const index=frames.length>=8?authored:[0,0,1,1,2,3,3,4][authored];
+    return frames[index]??frames[0]??null;
+  }
   const study = representativePose(f, contactTime(f));
   if (study) return study.frame;
   const norm = f.stateDuration > 0 ? Math.min(0.999, Math.max(0, f.stateTimer / f.stateDuration)) : 0;

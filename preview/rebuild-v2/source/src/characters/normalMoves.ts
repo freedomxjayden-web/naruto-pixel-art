@@ -23,7 +23,7 @@ export const NORMAL_MOVES: Record<CharacterId, MoveDefinition[]> = {
     make('sasuke',3,22,.39,.155,83,230,350),make('sasuke',4,24,.41,.17,112,250,350),make('sasuke',5,32,.45,.2,116,300,360)],
 };
 export function normalMove(f: Fighter): MoveDefinition | null {
-  return f.currentMoveId.startsWith('normal_') ? NORMAL_MOVES[f.charId][Math.max(0,f.comboStep-1)] : null;
+  return f.currentMoveId.startsWith('normal_') && f.comboStep>=1 && f.comboStep<=5 ? NORMAL_MOVES[f.charId][f.comboStep-1] : null;
 }
 export function normalFrame(f: Fighter) {
   const def = normalMove(f); if (!def) return 0;

@@ -1,9 +1,9 @@
-# V2 第一階段底層測試源碼
+# V2.1 判定測試源碼
 
-狀態：新動作美術未齊。此版本只用舊版參考畫面驗證新判定，不代表新美術完成。
+新美術及全屏動畫仍未完成。此lab只用舊版參考素材驗證新判定。
 
-將同一預覽目錄lab/assets複製到此目錄public/assets，再執行`npm install`及`npm run dev`。
+把預覽頁lab/assets複製到此目錄public/assets，執行`npm install`，`npm test`，`npm run build`，`npm run dev`。
 
-`node_modules/.bin/esbuild scripts/verify-rebuild.ts --bundle --platform=node --format=cjs --outfile=/tmp/verify-rebuild.cjs`後執行`node /tmp/verify-rebuild.cjs`重跑模擬測試。
+更新：每招時間軸、抓取所有權／解除、近身重置、替身測試與第一階段bug修正。詳見docs/rebuild/第二階段更新.md。
 
-API金鑰未包含在源碼或網站。付費產圖已因上游HTTP429暫停，完整紀錄見預覽根目錄generation-ledger.json。
+產圖上游仍HTTP429，共8次請求、3張成功。請求紀錄不重置、不可自動追加預算。

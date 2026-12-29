@@ -243,7 +243,7 @@ export function applyHit(state: BattleState, spec: HitSpec): boolean {
   if (attacker.boilBuffTimer > 0) atkMult += 0.35;
   if (attacker.kuramaFormTimer > 0 || attacker.susanooFormTimer > 0) atkMult += 0.18;
   const comboScale = Math.max(0.55, 1 - attacker.hitCount * 0.022);
-  const protectionScale=spec.moveId.includes('ultimate')||spec.moveId.endsWith('_7')?1:target.protection>=100?.7:target.protection>=55?.9:1;
+  const protectionScale=spec.isUltimate?1:target.protection>=100?.7:target.protection>=55?.9:1;
   const finalDamage = Math.max(1, Math.round(spec.damage * atkMult * comboScale * protectionScale));
 
   target.hp = Math.max(0, target.hp - finalDamage);
@@ -358,7 +358,7 @@ export function applyHit(state: BattleState, spec: HitSpec): boolean {
   }
 
   // Super Armor resists hitstun unless broken
-  if (target.superArmorTimer > 0 && !spec.breakArmor) {
+  if (target.superArmorTimer > 0 && !spec.breakArmor && !spec.isGrab) {
     return true;
   }
 
@@ -373,7 +373,7 @@ export function applyHit(state: BattleState, spec: HitSpec): boolean {
   target.protection = Math.min(100, target.protection + spec.protectionAdd);
   target.protectionDecayTimer = 1.75;
 
-  if (target.protection >= 100) {
+  if (target.protection >= 100 && !spec.isGrab) {
     target.vx = spec.knockX * 0.8;
     if (target.z > 6) {
       target.state = 'launched';
@@ -384,6 +384,8 @@ export function applyHit(state: BattleState, spec: HitSpec): boolean {
     spawnTagPopup(state, target.x, target.y, target.z + 92, '紅保護!', '#f87171', 1.15);
     return true;
   }
+
+  if(spec.isGrab){target.state='hitstun';target.stateTimer=0;target.stateDuration=spec.hitstun;target.vx=target.vy=target.vz=0;return true;}
 
   const knockZ = target.protection >= 55 ? spec.knockZ * 0.65 : spec.knockZ;
   if (knockZ > 30 || target.z > 4) {
@@ -462,7 +464,7 @@ export function trySubstitution(state: BattleState, fighter: Fighter): boolean {
   fighter.facing = opp.x >= fighter.x ? 1 : -1;
 
   fighter.orbs-=1;
-  fighter.grabbedUntil=0;
+  fighter.grabbedUntil=0;fighter.grabbedBy=null;fighter.grabMoveId='';
   endCombo(opp,state.timeElapsed);
   fighter.state = 'idle';
   fighter.stateTimer = 0;

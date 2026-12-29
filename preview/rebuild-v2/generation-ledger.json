@@ -54,10 +54,18 @@
       "route": "images/generations",
       "utc": "2026-12-29T12:20:49.090637+00:00",
       "error": "HTTP 429 upstream image quota/rate limit; no image saved; counted against request limit conservatively"
+    },
+    {
+      "id": "naruto-normals-123-retry-1",
+      "reserved_price_upper": 0.1,
+      "status": "no_output",
+      "route": "images/generations",
+      "utc": "2026-12-29T12:44:10.003890+00:00",
+      "error": "HTTP 429 upstream image quota/rate limit; no image saved; counted against request limit conservatively"
     }
   ],
   "blocked_reason": "HTTP 429: no available image quota / Upstream rate limit exceeded",
   "paid_requests_paused": true,
   "saved_images": 3,
-  "reserved_upper_bound": 0.7
+  "reserved_upper_bound": 0.8
 }
