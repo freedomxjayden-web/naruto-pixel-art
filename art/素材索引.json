@@ -1,0 +1,237 @@
+{
+  "model": "gpt-image-2.6",
+  "assets": [
+    {
+      "id": "01-naruto-model",
+      "title": "鳴人・六道仙人造型",
+      "branches": "造型基準",
+      "source": "images/01-naruto-model.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "layers": [],
+      "review": "已目視檢查；像素改編，非逐格臨摹原作。",
+      "pixel": "previews/01-naruto-model-pixel.png"
+    },
+    {
+      "id": "02-sasuke-model",
+      "title": "佐助・輪迴眼造型",
+      "branches": "造型基準",
+      "source": "images/02-sasuke-model.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "layers": [],
+      "review": "已目視檢查；像素改編，非逐格臨摹原作。",
+      "pixel": "previews/02-sasuke-model-pixel.png"
+    },
+    {
+      "id": "03-naruto-s1",
+      "title": "鳴人一技・影分身螺旋丸",
+      "branches": "短按：分身螺旋丸｜長按：大玉丸｜滑普攻：查克拉手臂",
+      "source": "images/03-naruto-s1.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "layers": [
+        "layers/03-naruto-s1/body-01.png",
+        "layers/03-naruto-s1/body-02.png",
+        "layers/03-naruto-s1/body-03.png",
+        "layers/03-naruto-s1/body-04.png",
+        "layers/03-naruto-s1/body-05.png",
+        "layers/03-naruto-s1/body-06.png",
+        "layers/03-naruto-s1/body-07.png",
+        "layers/03-naruto-s1/body-08.png",
+        "layers/03-naruto-s1/effect-01.png",
+        "layers/03-naruto-s1/effect-02.png",
+        "layers/03-naruto-s1/effect-03.png",
+        "layers/03-naruto-s1/effect-04.png"
+      ],
+      "review": "已目視檢查；像素改編，非逐格臨摹原作。",
+      "pixel": "previews/03-naruto-s1-pixel.png",
+      "gif": "previews/03-naruto-s1.gif",
+      "frames": "previews/03-naruto-s1-frames.png"
+    },
+    {
+      "id": "04-naruto-s2",
+      "title": "鳴人二技・尾獸查克拉",
+      "branches": "短按：熔遁投擲｜長按：磁遁近身封印｜滑普攻：沸遁怪力",
+      "source": "images/04-naruto-s2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "layers": [
+        "layers/04-naruto-s2/body-01.png",
+        "layers/04-naruto-s2/body-02.png",
+        "layers/04-naruto-s2/body-03.png",
+        "layers/04-naruto-s2/body-04.png",
+        "layers/04-naruto-s2/body-05.png",
+        "layers/04-naruto-s2/body-06.png",
+        "layers/04-naruto-s2/body-07.png",
+        "layers/04-naruto-s2/body-08.png",
+        "layers/04-naruto-s2/effect-01.png",
+        "layers/04-naruto-s2/effect-02.png",
+        "layers/04-naruto-s2/effect-03.png",
+        "layers/04-naruto-s2/effect-04.png"
+      ],
+      "review": "已目視檢查；像素改編，非逐格臨摹原作。",
+      "pixel": "previews/04-naruto-s2-pixel.png",
+      "gif": "previews/04-naruto-s2.gif",
+      "frames": "previews/04-naruto-s2-frames.png"
+    },
+    {
+      "id": "05-sasuke-s1",
+      "title": "佐助一技・劍術千鳥",
+      "branches": "短按：劍術千鳥｜長按：千鳥銳槍｜滑普攻：千鳥流",
+      "source": "images/05-sasuke-s1.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "layers": [
+        "layers/05-sasuke-s1/body-01.png",
+        "layers/05-sasuke-s1/body-02.png",
+        "layers/05-sasuke-s1/body-03.png",
+        "layers/05-sasuke-s1/body-04.png",
+        "layers/05-sasuke-s1/body-05.png",
+        "layers/05-sasuke-s1/body-06.png",
+        "layers/05-sasuke-s1/body-07.png",
+        "layers/05-sasuke-s1/body-08.png",
+        "layers/05-sasuke-s1/effect-01.png",
+        "layers/05-sasuke-s1/effect-02.png",
+        "layers/05-sasuke-s1/effect-03.png",
+        "layers/05-sasuke-s1/effect-04.png"
+      ],
+      "review": "已目視檢查；像素改編，非逐格臨摹原作。",
+      "pixel": "previews/05-sasuke-s1-pixel.png",
+      "gif": "previews/05-sasuke-s1.gif",
+      "frames": "previews/05-sasuke-s1-frames.png"
+    },
+    {
+      "id": "06-sasuke-s2",
+      "title": "佐助二技・炎遁與須佐",
+      "branches": "短按：加具土命｜長按：須佐炎遁箭｜滑普攻：苦無換位追斬",
+      "source": "images/06-sasuke-s2.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "layers": [
+        "layers/06-sasuke-s2/body-01.png",
+        "layers/06-sasuke-s2/body-02.png",
+        "layers/06-sasuke-s2/body-03.png",
+        "layers/06-sasuke-s2/body-04.png",
+        "layers/06-sasuke-s2/body-05.png",
+        "layers/06-sasuke-s2/body-06.png",
+        "layers/06-sasuke-s2/body-07.png",
+        "layers/06-sasuke-s2/body-08.png",
+        "layers/06-sasuke-s2/effect-01.png",
+        "layers/06-sasuke-s2/effect-02.png",
+        "layers/06-sasuke-s2/effect-03.png",
+        "layers/06-sasuke-s2/effect-04.png"
+      ],
+      "review": "已目視檢查；像素改編，非逐格臨摹原作。",
+      "pixel": "previews/06-sasuke-s2-pixel.png",
+      "gif": "previews/06-sasuke-s2.gif",
+      "frames": "previews/06-sasuke-s2-frames.png"
+    },
+    {
+      "id": "07-naruto-combo",
+      "title": "鳴人組合技・影分身尾獸螺旋連擊",
+      "branches": "雙技能同按／互滑：分身包夾、手臂、近身丸、熔遁投擲",
+      "source": "images/07-naruto-combo.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "layers": [
+        "layers/07-naruto-combo/body-01.png",
+        "layers/07-naruto-combo/body-02.png",
+        "layers/07-naruto-combo/body-03.png",
+        "layers/07-naruto-combo/body-04.png",
+        "layers/07-naruto-combo/body-05.png",
+        "layers/07-naruto-combo/body-06.png",
+        "layers/07-naruto-combo/body-07.png",
+        "layers/07-naruto-combo/body-08.png",
+        "layers/07-naruto-combo/effect-01.png",
+        "layers/07-naruto-combo/effect-02.png",
+        "layers/07-naruto-combo/effect-03.png",
+        "layers/07-naruto-combo/effect-04.png"
+      ],
+      "review": "已目視檢查；像素改編，非逐格臨摹原作。",
+      "pixel": "previews/07-naruto-combo-pixel.png",
+      "cutin": "layers/07-naruto-combo/cutin.png",
+      "gif": "previews/07-naruto-combo.gif",
+      "frames": "previews/07-naruto-combo-frames.png"
+    },
+    {
+      "id": "08-sasuke-combo",
+      "title": "佐助組合技・天手力炎遁千鳥",
+      "branches": "雙技能同按／互滑：苦無、換位、黑炎、千鳥貫穿",
+      "source": "images/08-sasuke-combo.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "layers": [
+        "layers/08-sasuke-combo/body-01.png",
+        "layers/08-sasuke-combo/body-02.png",
+        "layers/08-sasuke-combo/body-03.png",
+        "layers/08-sasuke-combo/body-04.png",
+        "layers/08-sasuke-combo/body-05.png",
+        "layers/08-sasuke-combo/body-06.png",
+        "layers/08-sasuke-combo/body-07.png",
+        "layers/08-sasuke-combo/body-08.png",
+        "layers/08-sasuke-combo/effect-01.png",
+        "layers/08-sasuke-combo/effect-02.png",
+        "layers/08-sasuke-combo/effect-03.png",
+        "layers/08-sasuke-combo/effect-04.png"
+      ],
+      "review": "已目視檢查；像素改編，非逐格臨摹原作。",
+      "pixel": "previews/08-sasuke-combo-pixel.png",
+      "cutin": "layers/08-sasuke-combo/cutin.png",
+      "gif": "previews/08-sasuke-combo.gif",
+      "frames": "previews/08-sasuke-combo-frames.png"
+    },
+    {
+      "id": "09-naruto-ultimate",
+      "title": "鳴人奧義・六道超大玉螺旋手裏劍",
+      "branches": "三面六臂九喇嘛＋兩種不同核心嘅手裏劍",
+      "source": "images/09-naruto-ultimate-corrected.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "layers": [
+        "layers/09-naruto-ultimate/avatar.png"
+      ],
+      "review": "已目視檢查；像素改編，非逐格臨摹原作。",
+      "pixel": "previews/09-naruto-ultimate-pixel.png",
+      "gif": "previews/09-naruto-ultimate.gif",
+      "animation_note": "奧義主視覺與鏡頭動態；並非完整逐幀戰鬥動畫。"
+    },
+    {
+      "id": "10-sasuke-ultimate",
+      "title": "佐助奧義・因陀羅之矢",
+      "branches": "吸收尾獸查克拉嘅須佐＋雷遁巨弓箭",
+      "source": "images/10-sasuke-ultimate.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "layers": [
+        "layers/10-sasuke-ultimate/avatar.png"
+      ],
+      "review": "已目視檢查；像素改編，非逐格臨摹原作。",
+      "pixel": "previews/10-sasuke-ultimate-pixel.png",
+      "gif": "previews/10-sasuke-ultimate.gif",
+      "animation_note": "奧義主視覺與鏡頭動態；並非完整逐幀戰鬥動畫。"
+    }
+  ],
+  "new_requests": 9,
+  "public_base_cost_upper_bound_usd": 0.9
+}

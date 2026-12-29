@@ -1,0 +1,52 @@
+{
+  "model": "gpt-image-2.6",
+  "maximum_requests": 12,
+  "maximum_budget_usd": 1.2,
+  "attempts": [
+    {
+      "job": "03-naruto-s1",
+      "status": "saved",
+      "maximum_cost_usd": 0.1
+    },
+    {
+      "job": "04-naruto-s2",
+      "status": "saved",
+      "maximum_cost_usd": 0.1
+    },
+    {
+      "job": "05-sasuke-s1",
+      "status": "saved",
+      "maximum_cost_usd": 0.1
+    },
+    {
+      "job": "06-sasuke-s2",
+      "status": "saved",
+      "maximum_cost_usd": 0.1
+    },
+    {
+      "job": "07-naruto-combo",
+      "status": "saved",
+      "maximum_cost_usd": 0.1
+    },
+    {
+      "job": "08-sasuke-combo",
+      "status": "saved",
+      "maximum_cost_usd": 0.1
+    },
+    {
+      "job": "09-naruto-ultimate",
+      "status": "saved",
+      "maximum_cost_usd": 0.1
+    },
+    {
+      "job": "10-sasuke-ultimate",
+      "status": "saved",
+      "maximum_cost_usd": 0.1
+    },
+    {
+      "job": "09-naruto-ultimate-corrected",
+      "status": "saved",
+      "maximum_cost_usd": 0.1
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "frames": 8,
+  "cellWidth": 192,
+  "cellHeight": 160,
+  "releaseFrame": 4,
+  "handAnchors": [
+    null,
+    [
+      56,
+      90
+    ],
+    [
+      49,
+      49
+    ],
+    [
+      39,
+      57
+    ],
+    null,
+    null,
+    null,
+    null
+  ],
+  "releaseAnchor": [
+    134,
+    77
+  ],
+  "chidoriHands": [
+    null,
+    null,
+    [
+      97,
+      111
+    ],
+    [
+      106,
+      98
+    ],
+    [
+      111,
+      84
+    ],
+    [
+      113,
+      87
+    ],
+    [
+      114,
+      90
+    ],
+    null
+  ],
+  "provenance": "Character poses adapted and locally repainted from supplied art; energy layers newly drawn procedurally. No external or model-generated images."
+}
