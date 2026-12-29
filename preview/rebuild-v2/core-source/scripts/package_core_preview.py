@@ -9,7 +9,8 @@ HOME=REPO/'index.html'
 before=hashlib.sha256(HOME.read_bytes()).hexdigest()
 assert before.startswith('bdf8c1d893300fa0')
 lab=DEST/'core-lab'
-shutil.copytree(ROOT/'dist',lab,dirs_exist_ok=True)
+shutil.copytree(ROOT/'dist',lab,dirs_exist_ok=True,ignore=shutil.ignore_patterns('.DS_Store','__pycache__'))
+for unwanted in lab.rglob('.DS_Store'):unwanted.unlink()
 # Only remove obsolete build bundles in this new isolated preview path.
 bundles={p.name for p in (ROOT/'dist/assets').glob('index-*')}
 for p in (lab/'assets').glob('index-*'):
