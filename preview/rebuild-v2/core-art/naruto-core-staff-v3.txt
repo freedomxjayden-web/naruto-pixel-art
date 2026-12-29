@@ -1,0 +1,12 @@
+Use case: identity-preserve
+Asset type: new fighting-game body animation sprite sheet. Image input is Naruto identity/style reference ONLY; replace its layout with a new sheet.
+Subject: teenage Naruto Uzumaki in Shippuden Six Paths Sage Mode, youthful determined face, short spiky gold hair, gold cross pupils, cheek whisker marks, gold high collar jacket with black magatama, black undershirt and BLACK trousers, gold shinobi sandals. Preserve the reference costume and refined crisp arcade pixel art. Full limbs and fingers, no chibi proportions.
+
+Layout EXACTLY FOUR COLUMNS x FOUR ROWS, 16 equal cells on perfectly uniform opaque PURE MAGENTA #FF00FF. No labels, text, panels, grid, ground shadows, other characters, glow, smoke or motion streaks. One full body Naruto per cell, facing RIGHT in every cell. Consistent anatomical body size; all heads, feet, coat tails and the ENTIRE staff fit within their individual cells. 18% margins. A staff is a straight slender BLACK truth-seeking rod with simple ends, NOT a sword, not a red weapon, no blade or blade guard. Rod length consistent. Hands visibly wrap around it.
+
+ROW 1: four-frame STAFF THRUST: ready stance with staff angled down; knees bend and hands draw rod back; two-handed forward thrust with shaft reaching enemy torso; retract rod to balanced guard.
+ROW 2: four-frame LOW STAFF SWEEP: lowered guard; wind torso to side with rod close to thighs; powerful low horizontal sweep with bent knees, rod close to opponent shins; complete rotation and regain stance. Show low center of mass, both legs intact.
+ROW 3: four-frame DOWNWARD STAFF STRIKE: staff raised diagonally over shoulder; both hands lift shaft overhead; strong downward strike with body leaning forward and knees bent, tip reaching near ground AHEAD not through his own feet; retract into guard. No ground impact graphics.
+ROW 4: four-frame UPWARD CHAKRA-ARM ATTACK: bare-handed guard; crouch and coil with front arm low; rise and drive uppercut with clearly connected extended golden chakra forearm and a larger golden fist reaching upward-forward; retract chakra arm to normal arm size and recover. No rod anywhere in this last row. No free-floating disconnected giant fists.
+
+Distinct complete poses and coherent weight transfer. Do not draw an opponent. All limbs and rod tips stay inside the cell. Black trousers must remain solid visible character pixels against the magenta backdrop. No transparent checkerboard.

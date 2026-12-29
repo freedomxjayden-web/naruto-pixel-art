@@ -1,0 +1,147 @@
+{
+  "model": "gpt-image-2.6",
+  "provider": "Moflux",
+  "maximum_requests": 25,
+  "maximum_platform_credit": 3,
+  "conservative_request_price": 0.1,
+  "pricing_group_ratio": 0.5,
+  "currency_note": "平台顯示計價單位；不擅自當成港元或美元匯率換算。以未折扣0.1/次預留，25次最多2.5平台價單單位。",
+  "stage": "phase-1-normal-combat",
+  "attempts": [
+    {
+      "id": "naruto-model",
+      "reserved_price_upper": 0.1,
+      "status": "saved",
+      "utc": "2026-12-29T12:13:50.970246+00:00"
+    },
+    {
+      "id": "sasuke-model",
+      "reserved_price_upper": 0.1,
+      "status": "saved",
+      "utc": "2026-12-29T12:13:50.970325+00:00"
+    },
+    {
+      "id": "naruto-locomotion",
+      "reserved_price_upper": 0.1,
+      "status": "saved",
+      "utc": "2026-12-29T12:16:54.785211+00:00"
+    },
+    {
+      "id": "naruto-reactions",
+      "reserved_price_upper": 0.1,
+      "status": "no_output",
+      "utc": "2026-12-29T12:17:37.058339+00:00",
+      "error": "HTTP 429 upstream image quota/rate limit; no image saved; counted against request limit conservatively"
+    },
+    {
+      "id": "sasuke-locomotion",
+      "reserved_price_upper": 0.1,
+      "status": "no_output",
+      "utc": "2026-12-29T12:17:37.391510+00:00",
+      "error": "HTTP 429 upstream image quota/rate limit; no image saved; counted against request limit conservatively"
+    },
+    {
+      "id": "sasuke-reactions",
+      "reserved_price_upper": 0.1,
+      "status": "no_output",
+      "utc": "2026-12-29T12:17:37.670788+00:00",
+      "error": "HTTP 429 upstream image quota/rate limit; no image saved; counted against request limit conservatively"
+    },
+    {
+      "id": "naruto-normals-123",
+      "reserved_price_upper": 0.1,
+      "status": "no_output",
+      "route": "images/generations",
+      "utc": "2026-12-29T12:20:49.090637+00:00",
+      "error": "HTTP 429 upstream image quota/rate limit; no image saved; counted against request limit conservatively"
+    },
+    {
+      "id": "naruto-normals-123-retry-1",
+      "reserved_price_upper": 0.1,
+      "status": "no_output",
+      "route": "images/generations",
+      "utc": "2026-12-29T12:44:10.003890+00:00",
+      "error": "HTTP 429 upstream image quota/rate limit; no image saved; counted against request limit conservatively"
+    },
+    {
+      "id": "naruto-normals-123-retry-2",
+      "reserved_price_upper": 0.1,
+      "status": "saved",
+      "route": "images/generations",
+      "utc": "2026-12-29T13:09:59.189672+00:00"
+    },
+    {
+      "id": "sasuke-normals-123-resume",
+      "reserved_price_upper": 0.1,
+      "status": "saved",
+      "route": "images/edits",
+      "utc": "2026-12-29T13:12:42.814549+00:00"
+    },
+    {
+      "id": "naruto-normals-45-resume",
+      "reserved_price_upper": 0.1,
+      "status": "saved",
+      "route": "images/edits",
+      "utc": "2026-12-29T13:13:26.607218+00:00"
+    },
+    {
+      "id": "sasuke-normals-45-resume",
+      "reserved_price_upper": 0.1,
+      "status": "saved",
+      "route": "images/edits",
+      "utc": "2026-12-29T13:14:09.870887+00:00"
+    },
+    {
+      "id": "naruto-reactions-resume",
+      "reserved_price_upper": 0.1,
+      "status": "saved",
+      "route": "images/edits",
+      "utc": "2026-12-29T13:14:50.469256+00:00"
+    },
+    {
+      "id": "sasuke-reactions-resume",
+      "reserved_price_upper": 0.1,
+      "status": "saved",
+      "route": "images/edits",
+      "utc": "2026-12-29T13:15:31.892166+00:00"
+    },
+    {
+      "id": "sasuke-locomotion-resume",
+      "reserved_price_upper": 0.1,
+      "status": "saved",
+      "route": "images/edits",
+      "utc": "2026-12-29T13:16:13.895826+00:00"
+    },
+    {
+      "id": "naruto-core-grab-v3",
+      "reserved_price_upper": 0.1,
+      "status": "saved",
+      "route": "images/edits",
+      "utc": "2026-12-29T14:40:12.551241+00:00"
+    },
+    {
+      "id": "naruto-core-staff-v3",
+      "reserved_price_upper": 0.1,
+      "status": "saved",
+      "route": "images/edits",
+      "utc": "2026-12-29T14:42:15.958972+00:00"
+    },
+    {
+      "id": "naruto-core-middle-v3",
+      "reserved_price_upper": 0.1,
+      "status": "saved",
+      "route": "images/edits",
+      "utc": "2026-12-29T14:44:09.229967+00:00"
+    },
+    {
+      "id": "naruto-core-beast-v3",
+      "reserved_price_upper": 0.1,
+      "status": "saved",
+      "route": "images/edits",
+      "utc": "2026-12-29T14:46:18.095476+00:00"
+    }
+  ],
+  "paid_requests_paused": false,
+  "saved_images": 14,
+  "reserved_upper_bound": 1.9
+}

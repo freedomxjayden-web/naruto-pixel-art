@@ -1,0 +1,552 @@
+{
+  "version": 3,
+  "cellWidth": 256,
+  "cellHeight": 192,
+  "anchorX": 112,
+  "anchorY": 176,
+  "bodyHeight": 112,
+  "clips": {
+    "idle": {
+      "row": 0,
+      "count": 2,
+      "source": "naruto-core-grab-v3.png"
+    },
+    "guard": {
+      "row": 1,
+      "count": 4,
+      "source": "naruto-core-grab-v3.png"
+    },
+    "dash": {
+      "row": 2,
+      "count": 4,
+      "source": "naruto-core-grab-v3.png"
+    },
+    "punch": {
+      "row": 3,
+      "count": 4,
+      "source": "naruto-core-grab-v3.png"
+    },
+    "finish": {
+      "row": 4,
+      "count": 4,
+      "source": "naruto-core-grab-v3.png"
+    },
+    "staff_thrust": {
+      "row": 5,
+      "count": 4,
+      "source": "naruto-core-staff-v3.png"
+    },
+    "staff_sweep": {
+      "row": 6,
+      "count": 4,
+      "source": "naruto-core-staff-v3.png"
+    },
+    "staff_slam": {
+      "row": 7,
+      "count": 4,
+      "source": "naruto-core-staff-v3.png"
+    },
+    "upper": {
+      "row": 8,
+      "count": 4,
+      "source": "naruto-core-staff-v3.png"
+    },
+    "jab": {
+      "row": 9,
+      "count": 4,
+      "source": "naruto-core-middle-v3.png"
+    },
+    "elbow": {
+      "row": 10,
+      "count": 4,
+      "source": "naruto-core-middle-v3.png"
+    },
+    "kick": {
+      "row": 11,
+      "count": 4,
+      "source": "naruto-core-middle-v3.png"
+    },
+    "palm": {
+      "row": 12,
+      "count": 4,
+      "source": "naruto-core-middle-v3.png"
+    },
+    "throw": {
+      "row": 13,
+      "count": 4,
+      "source": "naruto-core-beast-v3.png"
+    },
+    "throw_large": {
+      "row": 14,
+      "count": 4,
+      "source": "naruto-core-beast-v3.png"
+    },
+    "magnet": {
+      "row": 15,
+      "count": 4,
+      "source": "naruto-core-beast-v3.png"
+    },
+    "boil": {
+      "row": 16,
+      "count": 4,
+      "source": "naruto-core-beast-v3.png"
+    },
+    "move": {
+      "row": 17,
+      "count": 8,
+      "source": "naruto-locomotion.png"
+    },
+    "turn": {
+      "row": 18,
+      "count": 4,
+      "source": "naruto-locomotion.png"
+    },
+    "hitstun": {
+      "row": 19,
+      "count": 4,
+      "source": "naruto-reactions.png"
+    },
+    "launched": {
+      "row": 20,
+      "count": 4,
+      "source": "naruto-reactions.png"
+    },
+    "knockdown": {
+      "row": 21,
+      "count": 4,
+      "source": "naruto-reactions.png"
+    },
+    "wakeup": {
+      "row": 22,
+      "count": 4,
+      "source": "naruto-reactions.png"
+    }
+  },
+  "hands": {
+    "idle": [
+      [
+        31,
+        -54
+      ],
+      [
+        34,
+        -80
+      ]
+    ],
+    "guard": [
+      [
+        31,
+        -54
+      ],
+      [
+        34,
+        -80
+      ],
+      [
+        28,
+        -84
+      ],
+      [
+        30,
+        -84
+      ]
+    ],
+    "dash": [
+      [
+        54,
+        -85
+      ],
+      [
+        62,
+        -70
+      ],
+      [
+        69,
+        -71
+      ],
+      [
+        75,
+        -67
+      ]
+    ],
+    "punch": [
+      [
+        44,
+        -75
+      ],
+      [
+        46,
+        -75
+      ],
+      [
+        57,
+        -79
+      ],
+      [
+        28,
+        -77
+      ]
+    ],
+    "finish": [
+      [
+        51,
+        -97
+      ],
+      [
+        56,
+        -90
+      ],
+      [
+        57,
+        -87
+      ],
+      [
+        30,
+        -70
+      ]
+    ],
+    "staff_thrust": [
+      [
+        16,
+        -94
+      ],
+      [
+        24,
+        -89
+      ],
+      [
+        27,
+        -83
+      ],
+      [
+        19,
+        -91
+      ]
+    ],
+    "staff_sweep": [
+      [
+        20,
+        -90
+      ],
+      [
+        17,
+        -90
+      ],
+      [
+        29,
+        -36
+      ],
+      [
+        17,
+        -90
+      ]
+    ],
+    "staff_slam": [
+      [
+        17,
+        -92
+      ],
+      [
+        16,
+        -94
+      ],
+      [
+        33,
+        -36
+      ],
+      [
+        16,
+        -94
+      ]
+    ],
+    "upper": [
+      [
+        24,
+        -74
+      ],
+      [
+        25,
+        -72
+      ],
+      [
+        43,
+        -88
+      ],
+      [
+        25,
+        -72
+      ]
+    ],
+    "jab": [
+      [
+        29,
+        -74
+      ],
+      [
+        23,
+        -92
+      ],
+      [
+        77,
+        -89
+      ],
+      [
+        30,
+        -84
+      ]
+    ],
+    "elbow": [
+      [
+        29,
+        -74
+      ],
+      [
+        33,
+        -82
+      ],
+      [
+        32,
+        -90
+      ],
+      [
+        30,
+        -74
+      ]
+    ],
+    "kick": [
+      [
+        25,
+        -78
+      ],
+      [
+        23,
+        -55
+      ],
+      [
+        60,
+        -69
+      ],
+      [
+        50,
+        -77
+      ]
+    ],
+    "palm": [
+      [
+        27,
+        -76
+      ],
+      [
+        28,
+        -72
+      ],
+      [
+        71,
+        -77
+      ],
+      [
+        30,
+        -83
+      ]
+    ],
+    "throw": [
+      [
+        35,
+        -59
+      ],
+      [
+        46,
+        -87
+      ],
+      [
+        78,
+        -102
+      ],
+      [
+        57,
+        -70
+      ]
+    ],
+    "throw_large": [
+      [
+        32,
+        -59
+      ],
+      [
+        36,
+        -94
+      ],
+      [
+        78,
+        -88
+      ],
+      [
+        50,
+        -68
+      ]
+    ],
+    "magnet": [
+      [
+        31,
+        -59
+      ],
+      [
+        32,
+        -58
+      ],
+      [
+        68,
+        -78
+      ],
+      [
+        33,
+        -59
+      ]
+    ],
+    "boil": [
+      [
+        33,
+        -62
+      ],
+      [
+        40,
+        -62
+      ],
+      [
+        78,
+        -85
+      ],
+      [
+        34,
+        -61
+      ]
+    ],
+    "move": [
+      [
+        74,
+        -80
+      ],
+      [
+        100,
+        -85
+      ],
+      [
+        61,
+        -84
+      ],
+      [
+        40,
+        -80
+      ],
+      [
+        89,
+        -85
+      ],
+      [
+        79,
+        -86
+      ],
+      [
+        75,
+        -87
+      ],
+      [
+        96,
+        -78
+      ]
+    ],
+    "turn": [
+      [
+        21,
+        -52
+      ],
+      [
+        24,
+        -56
+      ],
+      [
+        29,
+        -78
+      ],
+      [
+        31,
+        -75
+      ]
+    ],
+    "hitstun": [
+      [
+        23,
+        -79
+      ],
+      [
+        11,
+        -83
+      ],
+      [
+        31,
+        -52
+      ],
+      [
+        15,
+        -91
+      ]
+    ],
+    "launched": [
+      [
+        47,
+        -83
+      ],
+      [
+        40,
+        -73
+      ],
+      [
+        22,
+        -39
+      ],
+      [
+        47,
+        -58
+      ]
+    ],
+    "knockdown": [
+      [
+        38,
+        -15
+      ],
+      [
+        35,
+        -19
+      ],
+      [
+        64,
+        -17
+      ],
+      [
+        63,
+        -18
+      ]
+    ],
+    "wakeup": [
+      [
+        45,
+        -36
+      ],
+      [
+        34,
+        -51
+      ],
+      [
+        33,
+        -52
+      ],
+      [
+        33,
+        -66
+      ]
+    ]
+  },
+  "generatedImages": true,
+  "reviewApproved": true,
+  "reviewScope": "Full body, chroma edges, anchored contact sheets inspected; user acceptance pending."
+}

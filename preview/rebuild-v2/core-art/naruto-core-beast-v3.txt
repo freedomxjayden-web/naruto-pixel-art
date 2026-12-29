@@ -1,0 +1,14 @@
+Use case: identity-preserve
+Asset type: new fighting-game BODY animation sprite sheet. Use input only for teenage Naruto Six Paths Sage Mode identity and costume; replace its layout entirely.
+Maintain same young face, spiky golden hair, cross pupils, cheek whiskers, golden high-collar jacket with black magatama, black undershirt and BLACK trousers, gold shinobi sandals. Refined arcade pixel-art clusters and clear limited color ramps. Correct full limbs, not chibi, no blurry painting.
+
+EXACT layout FOUR COLUMNS x FOUR ROWS, one full-body RIGHT-facing Naruto per equal cell, consistent anatomical scale and floor. Pure flat opaque MAGENTA #FF00FF background, no grid, labels, text, other characters, ground shadows, motion lines, glow, floating orbs or energy effects. Generous padding: every hair spike, hand, foot and coat tail fully INSIDE each cell. No body part crosses a cell boundary.
+
+These are EMPTY-HAND body poses. All balls, wind blades and steam are drawn in separate game layers, so DO NOT draw any energy. Hands visibly support the indicated imaginary sphere with open fingers.
+
+ROW1 NORMAL THROW four frames: (1) balanced guard, (2) torso coils back and FRONT rightward hand lifts an imaginary small sphere at shoulder height, rear hand balances, (3) step forward and turn hips, FRONT hand extends forward-upward in unmistakable RELEASE gesture, fingers open, (4) arm follows through and feet rebalance. Ball is NOT drawn.
+ROW2 HEAVY LARGE THROW four frames: (1) balanced guard same scale as row1, (2) deeper planted crouch and front hand lifted above shoulder with elbow bent supporting an imaginary LARGE sphere, rear hand braces near front wrist, (3) strong forward hip drive and both arms extend into heavy RELEASE, coat trails behind, (4) grounded follow-through and recovery. Make leverage and stance clearly heavier than row1; do not enlarge Naruto himself. No sphere drawn.
+ROW3 MAGNET RASENGAN four frames: (1) guard, (2) open FRONT palm cupped at waist as if holding small sphere, opposite hand briefly assists near palm, (3) deep short forward step with open front palm pushing at enemy abdomen height, (4) withdraw palm and regain balanced stance. No ball drawn.
+ROW4 BOIL RELEASE HEAVY PUNCH four frames: (1) low compact guard, (2) knees compress and rear fist coils at waist, (3) rear foot pushes forcefully, waist and shoulder rotate into a fully extended heavy body punch, (4) fist retracts and forward foot brakes momentum. No steam drawn.
+
+Four DISTINCT coherent poses per row. Preserve costume, hands and supporting legs. Character sheet only, not a poster. Flat pure magenta in all gaps between limbs.

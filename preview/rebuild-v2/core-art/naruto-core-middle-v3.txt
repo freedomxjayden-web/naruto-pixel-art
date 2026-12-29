@@ -1,0 +1,12 @@
+Use case: identity-preserve
+Asset type: NEW production 2D fighting game pixel-art body animation. Input reference is identity/costume only; do not preserve its layout.
+Teenage Six Paths Sage Mode Naruto from Shippuden. Same young face, spiky short gold hair, cross pupils, cheek whiskers, gold high collar jacket with black magatama, black inner torso, BLACK trousers and gold shinobi sandals. Crisp refined arcade pixel clusters, limited color ramps, readable anatomy; not chibi, no blurry painting. Same scale and costume in all cells.
+
+EXACTLY 4 COLUMNS x 4 ROWS on a flat uniform opaque PURE MAGENTA #FF00FF background, NO grid lines, words, labels, ground shadows, other people, smears, aura, floating balls or weapons. ONE full-body Naruto per cell facing RIGHT. All head, hands, feet and coat fully fit inside their cell with 15% margins. Consistent anatomical height and floor line; do not enlarge a crouching figure to fill the cell.
+
+ROW1: four sequential STRAIGHT BODY JAB frames: poised combat stance; fist chambers and waist coils; planted feet, shoulders rotate, front fist reaches FULL CONTACT forward at opponent belly height; retract to guard.
+ROW2: four sequential ELBOW STRIKE frames: guard; step in and draw forearm across chest; torso rotates and elbow drives FORWARD at opponent ribs, hand remains bent near own chest, NOT a straight punch; untwist to guard.
+ROW3: four sequential SHORT FRONT KICK frames: guard; front knee chambers; foot extends sharply forward at waist height with clear supporting bent leg; kick retracts and foot returns to floor.
+ROW4: four sequential RASENGAN PUSH body poses WITHOUT DRAWING THE ENERGY BALL: guard; open front palm cupped near waist ready to hold a ball, opposite hand braces nearby; deep forward step and fully extended open front PALM CONTACT at opponent abdomen height, rear foot visibly pushing off; hand retracts and feet rebalance. Palm must be clearly open, not a closed fist. The energy ball will be added as an independent animated layer in game; do not draw energy.
+
+Emphasize weight transfer, hip rotation and differentiated silhouettes. Whole connected hands, knees and toes. Four distinct frames per move, not identical standing copies. No effects obscuring body or hands. Exact pure magenta backdrop also between limbs.
