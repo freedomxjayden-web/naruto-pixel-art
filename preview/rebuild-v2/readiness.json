@@ -1,0 +1,75 @@
+{
+  "version": 2,
+  "ready": false,
+  "note": "產圖上游配額阻擋，候選圖未通過逐格美術驗收，不可冒稱完整新動畫。",
+  "characters": {
+    "naruto": {
+      "requiredClips": [
+        "idle",
+        "move",
+        "turn",
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a5",
+        "hitstun",
+        "launched",
+        "knockdown",
+        "wakeup",
+        "dead"
+      ],
+      "approvedClips": [],
+      "missingClips": [
+        "idle",
+        "move",
+        "turn",
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a5",
+        "hitstun",
+        "launched",
+        "knockdown",
+        "wakeup",
+        "dead"
+      ]
+    },
+    "sasuke": {
+      "requiredClips": [
+        "idle",
+        "move",
+        "turn",
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a5",
+        "hitstun",
+        "launched",
+        "knockdown",
+        "wakeup",
+        "dead"
+      ],
+      "approvedClips": [],
+      "missingClips": [
+        "idle",
+        "move",
+        "turn",
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a5",
+        "hitstun",
+        "launched",
+        "knockdown",
+        "wakeup",
+        "dead"
+      ]
+    }
+  },
+  "savedImages": 3,
+  "attempts": 7
+}
