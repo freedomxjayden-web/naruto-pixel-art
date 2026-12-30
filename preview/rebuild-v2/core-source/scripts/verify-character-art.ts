@@ -14,6 +14,7 @@ import { startNormal, updateNormal, NORMAL_MOVES } from '../src/characters/norma
 import type { FighterState, Projectile } from '../src/engine/types';
 import { preloadCoreArt, coreArtFrame } from '../src/render/coreSprites';
 import { CORE_NORMALS } from '../src/characters/normalMoves';
+import { preloadCoreEffects, drawCoreEffect } from '../src/render/coreEffects';
 
 const root = process.cwd();
 const drawing: { name: string; args: any[] }[] = [];
@@ -39,7 +40,7 @@ const ctx = new Proxy({}, {
 class LocalImage {
   width = 0; height = 0; onload: (() => void) | null = null; onerror: (() => void) | null = null;
   set src(url: string) {
-    const path = resolve(root, 'public', url.replace(/^\.\//, ''));
+    const path = resolve(root, 'public', url.split('?')[0].replace(/^\.\//, ''));
     queueMicrotask(() => {
       if (!existsSync(path)) { this.onerror?.(); return; }
       const buffer = readFileSync(path);
@@ -56,7 +57,7 @@ Object.assign(globalThis, {
   document: { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, toDataURL: () => 'data:image/png;base64,' }) },
   window: {},
   fetch: async (url: string) => {
-    const path = resolve(root, 'public', url.replace(/^\.\//, ''));
+    const path = resolve(root, 'public', url.split('?')[0].replace(/^\.\//, ''));
     return { ok: existsSync(path), json: async () => JSON.parse(readFileSync(path, 'utf8')) };
   },
 });
@@ -117,6 +118,10 @@ async function main() {
   state.particles = [{ x:200,y:400,z:60,vx:0,vy:0,vz:0,size:18,color:'#38bdf8',alpha:1,life:.08,maxLife:.18,kind:'ring' }];
   renderParticlesAndOverlay(ctx,state); assert.equal(depth,0);
   await preloadCoreArt();
+  await preloadCoreEffects();
+  for(const name of ['rasengan','bijuu','lava','magnet','impact','steam','orb','arm'] as const){
+    drawing.length=0;assert(drawCoreEffect(ctx,name,2,100,100,80));assert.equal(drawing.length,1,'FX must draw the generated image atlas');assert.equal(depth,0);
+  }
   const core=createBattleState({mode:'practice',playerChar:'naruto',enemyChar:'sasuke',playerScroll:'bati',enemyScroll:'bati',difficulty:'genin',corePreview:true});
   let coreCases=0;
   for(const route of ['upper','middle','lower'] as const)for(let step=0;step<CORE_NORMALS[route].length;step++){
@@ -124,7 +129,7 @@ async function main() {
     for(const time of [0,m.hits[0].at-.001,m.hits[0].at,m.duration-.01])for(const facing of [-1,1] as const){
       f.stateTimer=time;f.facing=facing;const art=coreArtFrame(f);assert(art,`loaded core clip ${route}/${step}`);
       assert.equal(art.frame.bodyHeight,112);assert(art.hand.every(Number.isFinite));
-      if(time===m.hits[0].at)assert.equal(art.index,2,'generated contact image shares damage event');
+      if(time===m.hits[0].at)assert.equal(art.index,route==='upper'?(step===0?3:step===2?1:2):2,'generated contact image shares damage event');
       drawing.length=0;renderFighter(ctx,f,0);assert(drawing.some(x=>x.args[0]===art.frame.canvas),'new image is actually drawn');assert.equal(depth,0);coreCases++;
     }
   }

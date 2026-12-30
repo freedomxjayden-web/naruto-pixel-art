@@ -39,6 +39,10 @@ export function spawnHitParticles(
   color: string,
   count = 12
 ) {
+  if(state.config.corePreview){
+    state.particles.push({x,y,z:z+34,vx:0,vy:0,vz:0,size:count>=16?112:78,color,alpha:1,life:0,maxLife:.22,kind:'core_impact'});
+    return;
+  }
   for (let i = 0; i < count; i++) {
     const angle = Math.random() * Math.PI * 2;
     const speed = 100 + Math.random() * 240;
@@ -395,7 +399,7 @@ export function applyHit(state: BattleState, spec: HitSpec): boolean {
     target.stateTimer = 0;
     target.stateDuration = 1.2;
     target.vx = spec.knockX;
-    target.vz = Math.max(knockZ, 200);
+    target.vz = knockZ<0&&target.z>4?knockZ:Math.max(knockZ, 200);
     if (target.z === 0) target.z = 2;
   } else {
     target.state = 'hitstun';

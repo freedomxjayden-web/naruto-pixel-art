@@ -318,7 +318,7 @@ export interface Particle {
   life: number;
   maxLife: number;
   gravity?: number;
-  kind?: 'pixel' | 'ring' | 'slash' | 'smoke' | 'spark' | 'flame' | 'lightning';
+  kind?: 'pixel' | 'ring' | 'slash' | 'smoke' | 'spark' | 'flame' | 'lightning' | 'core_impact' | 'core_steam';
   angle?: number;
 }
 

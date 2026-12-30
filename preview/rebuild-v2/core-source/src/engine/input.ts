@@ -186,7 +186,9 @@ export class InputManager {
   }
 
   public getHeldSeconds(action: ActionButton): number {
-    return this.heldActions.has(action) ? this.holdTimers[action] : 0;
+    if(!this.heldActions.has(action))return 0;
+    const started=this.pressedAt.get(action);
+    return started===undefined?this.holdTimers[action]:Math.max(this.holdTimers[action],performance.now()/1000-started);
   }
 
   /** 0..1 charge ring progress for holdable buttons (K, L, E) */

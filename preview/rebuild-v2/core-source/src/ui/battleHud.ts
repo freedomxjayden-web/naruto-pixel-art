@@ -400,7 +400,7 @@ export class BattleHudController {
       if(output){
         output.hidden=!state.practice.showInputs;
         const f=state.p1, held=(['attack','skill1','skill2','sub'] as ActionButton[]).filter(a=>this.input.isActionPressed(a));
-        output.textContent=`輸入 ${held.join('+')||'—'}\n動作 ${f.state==='attack'||f.state==='skill1'||f.state==='skill2'||f.state==='ultimate'?f.currentMoveId:f.state} · ${Math.floor(f.stateTimer*60)}f\n連擊 ${f.hitCount} / ${f.comboDamage} 傷害\n對手 ${state.p2.state} · 抓取${Math.max(0,state.p2.grabbedUntil-state.timeElapsed).toFixed(2)}s\n冷卻 ${f.skill1Cd.toFixed(1)}/${f.skill2Cd.toFixed(1)} · 奧義${f.orbs}\n上次 ${f.lastComboHits}擊 ${f.lastComboDamage}傷害 ${f.lastComboDuration.toFixed(2)}秒`;
+        output.textContent=`輸入 ${held.join('+')||'—'}\n動作 ${f.state==='attack'||f.state==='skill1'||f.state==='skill2'||f.state==='ultimate'?f.currentMoveId:f.state} · ${Math.floor(f.stateTimer*60)}f\n連擊 ${f.hitCount} / ${f.comboDamage} 傷害\n離地 ${f.z.toFixed(0)} / 對手 ${state.p2.z.toFixed(0)}\n對手 ${state.p2.state} · 抓取${Math.max(0,state.p2.grabbedUntil-state.timeElapsed).toFixed(2)}s\n冷卻 ${f.skill1Cd.toFixed(1)}/${f.skill2Cd.toFixed(1)} · 奧義${f.orbs}\n上次 ${f.lastComboHits}擊 ${f.lastComboDamage}傷害 ${f.lastComboDuration.toFixed(2)}秒`;
       }
     }
     // Auto-hide practice panel during Cut-in banners so ZERO UI overlaps Cut-in art!
@@ -552,7 +552,7 @@ export class BattleHudController {
     const delayPct = Math.max(pct, (f.displayHp / f.maxHp) * 100);
     fill.style.width = `${pct}%`;
     delay.style.width = `${delayPct}%`;
-    text.textContent = `${Math.ceil(f.hp)} / ${f.maxHp}`;
+    const hpText=`${Math.ceil(f.hp)} / ${f.maxHp}`;if(text.textContent!==hpText)text.textContent=hpText;
 
     orbs.forEach((el, idx) => el.classList.toggle('filled', idx < f.orbs));
     wins.forEach((el, idx) => el.classList.toggle('won', idx < winCount));
@@ -564,9 +564,11 @@ export class BattleHudController {
     if (f.boilBuffTimer > 0) tags.push('怪力無雙');
     if (f.subSealTimer > 0) tags.push('封替身');
     if (f.burnTimer > 0) tags.push('灼燒');
-    statuses.innerHTML = tags.map((t) => `<span class="status-badge">${t}</span>`).join('');
+    const statusHtml=tags.map((t) => `<span class="status-badge">${t}</span>`).join('');
+    if(statuses.innerHTML!==statusHtml)statuses.innerHTML=statusHtml;
 
-    mechEl.innerHTML = `<span class="mech-badge">${f.core?`${CORE_BEASTS[f.core.beast].name} → ${CORE_BEASTS[(f.core.beast+1)%4].name} · 三路普攻`:f.skill1Cd <= 0 && f.skill2Cd <= 0 && f.orbs >= 2 ? '雙技能組合就緒' : '短按／蓄力／滑普攻'}</span>`;
+    const mechHtml=`<span class="mech-badge">${f.core?`${CORE_BEASTS[f.core.beast].name} → ${CORE_BEASTS[(f.core.beast+1)%4].name} · 三路普攻`:f.skill1Cd <= 0 && f.skill2Cd <= 0 && f.orbs >= 2 ? '雙技能組合就緒' : '短按／蓄力／滑普攻'}</span>`;
+    if(mechEl.innerHTML!==mechHtml)mechEl.innerHTML=mechHtml;
   }
 
   private updateSkillButton(
@@ -594,8 +596,8 @@ export class BattleHudController {
 
     const labelEl = btn.querySelector('.btn-label')!;
     const keyEl = btn.querySelector('.btn-key')!;
-    labelEl.textContent = label;
-    keyEl.textContent = keyText;
+    if(labelEl.textContent!==label)labelEl.textContent=label;
+    if(keyEl.textContent!==keyText)keyEl.textContent=keyText;
 
     let cdEl = btn.querySelector<HTMLElement>('.cd-overlay');
     if (cd > 0.05 || exhausted) {
@@ -604,7 +606,8 @@ export class BattleHudController {
         cdEl.className = 'cd-overlay';
         btn.appendChild(cdEl);
       }
-      cdEl.textContent = exhausted ? '完' : cd >= 1 ? `${Math.ceil(cd)}` : cd.toFixed(1);
+      const value=exhausted ? '完' : cd >= 1 ? `${Math.ceil(cd)}` : cd.toFixed(1);
+      if(cdEl.textContent!==value)cdEl.textContent=value;
     } else if (cdEl) {
       cdEl.remove();
     }

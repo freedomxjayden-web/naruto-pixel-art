@@ -22,6 +22,27 @@ for(const [y,route,count] of [[-1,'upper',3],[0,'middle',4],[1,'lower',3]] as co
  assert.equal(a.s.p2.hp,1000);run(a,.3);assert(a.s.p2.hp<1000);
 }
 // Hit-confirmed cross-route queue; whiff cannot chain just because attack is held.
+// Real airborne root and contact, downward finisher and return to floor.
+{
+ const a=setup();a.input.setJoystick(0,-1);a.input.beginPress('attack');let highest=0,airContact=false,downward=false;
+ for(let i=0;i<75;i++){
+  const hp=a.s.p2.hp;a.sim.step(a.s,a.input,1/60);highest=Math.max(highest,a.s.p1.z);
+  if(a.s.p2.hp<hp&&a.s.p1.comboStep===2)airContact=a.s.p1.z>40&&a.s.p2.z>30;
+  if(a.s.p1.comboStep===3&&a.s.p2.vz< -100)downward=true;
+ }
+ assert(highest>90,`Naruto really jumps: ${highest}`);assert(airContact,'second strike is genuinely airborne for both fighters');assert(downward,'finisher sends target down, not back up');
+ a.input.endPress('attack');run(a,.8);assert.equal(a.s.p1.z,0);assert.equal(a.s.p1.vz,0);
+}
+// Lower route really hits a grounded victim, while middle route cannot. Protection caps repeated sweeps.
+{
+ const low=setup();low.s.p2.state='knockdown';low.s.p2.stateDuration=2;low.input.setJoystick(0,1);low.input.triggerAction('attack');run(low,.25);assert(low.s.p2.hp<1000,'low thrust sweeps grounded target');assert(low.s.p2.protection>=18);
+ const mid=setup();mid.s.p2.state='knockdown';mid.s.p2.stateDuration=2;mid.input.triggerAction('attack');run(mid,.25);assert.equal(mid.s.p2.hp,1000);
+ const red=setup();red.s.p2.state='knockdown';red.s.p2.stateDuration=2;red.s.p2.protection=95;red.s.p2.protectionDecayTimer=2;red.input.setJoystick(0,1);red.input.triggerAction('attack');run(red,.25);assert(red.s.p2.invincibleTimer>0,'sweep still triggers red protection');
+}
+// Magnetic palm advances in world space during the authored lunge, no teleport-to-target.
+{
+ const a=setup();a.s.p1.core!.beast=1;a.s.p2.x=640;a.input.triggerAction('skill2');run(a,.29);assert(a.s.p1.x>490,'forward palm actually dashes');assert(a.s.p1.x<620,'bounded lunge, not teleport');
+}
 for(const [y,hits] of [[0,4],[-1,3],[1,3]]){
  const a=setup();a.input.setJoystick(0,y);a.input.beginPress('attack');
  // Depth direction selects the attack; while active it must not walk off the target's lane.

@@ -156,7 +156,8 @@ export function updateNarutoCore(s:BattleState,f:Fighter,dt:number){
  if(c.mode==='beast'){
   if(c.beast===0||c.beast===2){once('release',c.charged?.4:.29,()=>projectile(s,f));}
   else if(c.beast===1){
-   f.vx=t>=.12&&t<.32?f.facing*390:0;
+   const distance=(o.x-f.x)*f.facing;
+   f.vx=t>=.07&&t<.32?f.facing*(distance>72?680:140):0;
    once('contact',.32,()=>contact(s,f,100,{knockX:f.facing*95,knockZ:90,hitstun:.68,protectionAdd:13,orbGain:1}));
   }else{
    f.vx=t>=.08&&t<.24?f.facing*590:0;

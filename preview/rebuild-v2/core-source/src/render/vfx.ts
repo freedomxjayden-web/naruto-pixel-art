@@ -2,6 +2,7 @@ import { BattleState, Projectile, VIEW_HEIGHT, VIEW_WIDTH } from '../engine/type
 import { AssetKey, getAsset } from './assets';
 import { drawAnchoredFrame, getCharacterSprites } from './spriteSheet';
 import { drawEnergyFrame, drawProjectileStudy } from './moveArt';
+import { drawCoreEffect } from './coreEffects';
 
 function drawPixelDisc(ctx: CanvasRenderingContext2D, r: number, color: string, step = 4) {
   ctx.fillStyle = color;
@@ -54,8 +55,7 @@ export function renderProjectile(ctx: CanvasRenderingContext2D, p: Projectile, c
 
   if(p.id.startsWith('core_projectile_')){
     const dark=p.kind==='super_bijuu_shuriken';
-    drawPixelShuriken(ctx,p.radiusX,p.rotation,dark?'#d8c9fb':'#ff9c55',dark?'#1d1734':'#b3311e');
-    if(dark)drawPixelDisc(ctx,Math.round(p.radiusX*.27),'#20172d',2);
+    drawCoreEffect(ctx,dark?'bijuu':'lava',(p.life*16)%4,0,0,p.radiusX*2.8);
     ctx.restore();return;
   }
 
@@ -278,7 +278,12 @@ export function renderParticlesAndOverlay(ctx: CanvasRenderingContext2D, state: 
 
     ctx.save();
     ctx.globalAlpha = Math.max(0, ratio * pt.alpha);
-    if (pt.kind === 'ring') {
+    if(pt.kind==='core_impact'||pt.kind==='core_steam'){
+      drawCoreEffect(ctx,pt.kind==='core_impact'?'impact':'steam',pt.life/pt.maxLife*4,sx,sy,pt.size,pt.size);
+    } else if(state.config.corePreview){
+      // Legacy summon/scroll particles also use the bitmap burst in this preview.
+      drawCoreEffect(ctx,pt.kind==='smoke'?'steam':'impact',pt.life/pt.maxLife*4,sx,sy,Math.max(12,pt.size*2));
+    } else if (pt.kind === 'ring') {
       const violet = pt.color === '#a855f7' || pt.color === '#c084fc';
       if (violet || pt.color === '#38bdf8' || pt.color === '#60a5fa') {
         drawEnergyFrame(ctx, violet ? 'chidori_impact' : 'rasengan_impact',
@@ -340,7 +345,7 @@ export function renderParticlesAndOverlay(ctx: CanvasRenderingContext2D, state: 
   }
 
   // 4. Studio Pierrot 2-Frame Manga Impact Frame (high-contrast radial speed lines on heavy hits!)
-  if (state.impactFrameTimer > 0) {
+  if (state.impactFrameTimer > 0 && !state.config.corePreview) {
     const fx = Math.floor(state.impactFrameX - camX);
     const fy = Math.floor(state.impactFrameY);
     const isInkPhase = state.impactFrameTimer > 0.024;

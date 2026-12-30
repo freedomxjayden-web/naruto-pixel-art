@@ -20,3 +20,10 @@ for name,clip in meta['clips'].items():
         assert not any(r>g+45 and b>g+45 and abs(r-b)<80 and r>90 for r,g,b,a in pixels),(name,col,'magenta contamination')
         count+=1
 print(f'PASS {count} actual PNG frames: nonempty alpha, full bounds, fixed floor, dark costume, no magenta backdrop.')
+fx=Image.open(root/'effects.png').convert('RGBA');assert fx.size==(1024,2048)
+for row in range(8):
+    for col in range(4):
+        tile=fx.crop((col*256,row*256,(col+1)*256,(row+1)*256));b=tile.getbbox()
+        assert b and b[0]>0 and b[1]>0 and b[2]<256 and b[3]<256
+        if row in [1,6]:assert sum(a>0 and r<75 and g<75 and bb<90 for r,g,bb,a in tile.get_flattened_data())>500,'preserve dark energy core'
+print('PASS 32 generated FX frames: isolated alpha, no clipping, preserved dark cores.')

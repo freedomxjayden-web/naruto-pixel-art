@@ -628,6 +628,11 @@ export class BattleSimulation {
       else updateSasukeUltimate(state, f);
     }
 
+    // Core normals connect at an authored hit-confirm window instead of waiting
+    // through every recovery pose. Whiffs retain their full recovery.
+    if(f.core&&f.state==='attack'&&f.queuedAttack&&normalCanCancel(f)&&
+       f.stateTimer>=f.stateDuration*.7&&f.comboStep<(f.core.route==='middle'?4:3))startNormal(state,f);
+
     if (
       (f.state === 'attack' ||
         f.state === 'skill1' ||
@@ -654,7 +659,10 @@ export class BattleSimulation {
     }
 
     // Emit crisp water splash droplets when sprinting or dashing across Final Valley water!
-    if (f.z === 0 && Math.abs(f.vx) > 210 && Math.random() < 0.38) {
+    if(f.core&&f.z===0&&Math.abs(f.vx)>210&&Math.floor(f.animTime*10)!==Math.floor((f.animTime-dt)*10)){
+      state.particles.push({x:f.x-f.facing*18,y:f.y,z:12,vx:0,vy:0,vz:0,size:48,color:'#ffffff',alpha:.45,life:0,maxLife:.2,kind:'core_steam'});
+    }
+    if (!f.core && f.z === 0 && Math.abs(f.vx) > 210 && Math.random() < 0.38) {
       state.particles.push({
         x: f.x - f.facing * 10 + (Math.random() - 0.5) * 14,
         y: f.y + 2,
@@ -674,7 +682,7 @@ export class BattleSimulation {
 
     // Emit high-speed motion afterimages during fast attacks & skills!
     if (
-      (f.state === 'attack' || f.state === 'skill1' || f.state === 'skill2' || f.state === 'ultimate') &&
+      !f.core && (f.state === 'attack' || f.state === 'skill1' || f.state === 'skill2' || f.state === 'ultimate') &&
       f.stateTimer >= f.stateDuration * 0.2 &&
       f.stateTimer <= f.stateDuration * 0.56 &&
       Math.floor(f.animTime * 45) % 2 === 0

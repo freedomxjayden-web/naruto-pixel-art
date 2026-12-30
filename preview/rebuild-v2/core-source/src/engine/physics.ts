@@ -109,6 +109,7 @@ export function updateCamera(state: BattleState, dt: number) {
 }
 
 export function spawnGroundDust(state: BattleState, x: number, y: number) {
+  if(state.config.corePreview){state.particles.push({x,y,z:14,vx:0,vy:0,vz:0,size:84,color:'#ffffff',alpha:.8,life:0,maxLife:.25,kind:'core_steam'});return;}
   for (let i = 0; i < 8; i++) {
     const angle = (Math.PI * 2 * i) / 8;
     state.particles.push({

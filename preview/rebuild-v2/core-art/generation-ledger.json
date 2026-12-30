@@ -139,9 +139,30 @@
       "status": "saved",
       "route": "images/edits",
       "utc": "2026-12-29T14:46:18.095476+00:00"
+    },
+    {
+      "id": "naruto-core-air-v4",
+      "reserved_price_upper": 0.1,
+      "status": "saved",
+      "route": "images/edits",
+      "utc": "2026-12-30T01:21:36.895208+00:00"
+    },
+    {
+      "id": "naruto-core-low-v4",
+      "reserved_price_upper": 0.1,
+      "status": "saved",
+      "route": "images/edits",
+      "utc": "2026-12-30T01:23:55.953040+00:00"
+    },
+    {
+      "id": "naruto-core-effects-v4",
+      "reserved_price_upper": 0.1,
+      "status": "saved",
+      "route": "images/generations",
+      "utc": "2026-12-30T01:25:31.555534+00:00"
     }
   ],
   "paid_requests_paused": false,
-  "saved_images": 14,
-  "reserved_upper_bound": 1.9
+  "saved_images": 17,
+  "reserved_upper_bound": 2.2
 }

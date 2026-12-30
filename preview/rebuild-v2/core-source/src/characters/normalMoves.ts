@@ -31,10 +31,11 @@ const routeMove=(route:NormalRoute,step:number,damage:number,duration:number,con
  return m;
 };
 export const CORE_NORMALS:Record<NormalRoute,MoveDefinition[]>={
- upper:[routeMove('upper',1,24,.46,.19,112,170,420,'a2'),routeMove('upper',2,26,.48,.21,125,220,430,'a3'),routeMove('upper',3,38,.57,.25,130,160,-230,'a5')],
+ upper:[routeMove('upper',1,24,.38,.16,100,195,600,'a2'),routeMove('upper',2,26,.34,.15,105,230,300,'a3'),routeMove('upper',3,38,.46,.16,115,180,-620,'a5')],
  middle:[routeMove('middle',1,18,.34,.12,65,170,0,'a1'),routeMove('middle',2,21,.36,.14,70,170,0,'a2'),routeMove('middle',3,24,.4,.17,86,200,0,'a3'),routeMove('middle',4,46,.58,.25,91,230,245,'a4')],
  lower:[routeMove('lower',1,22,.4,.16,108,135,0,'a1'),routeMove('lower',2,26,.47,.21,124,110,0,'a3'),routeMove('lower',3,38,.56,.25,112,130,0,'a5')],
 };
+for(const move of CORE_NORMALS.lower){move.hits[0].sweep=true;move.hits[0].protection=18;}
 export function routeFromY(y:number):NormalRoute{return y<-.35?'upper':y>.35?'lower':'middle';}
 export function normalMove(f: Fighter): MoveDefinition | null {
   if(f.core&&f.currentMoveId.startsWith('normal_core_'))return CORE_NORMALS[f.core.route][f.comboStep-1]??null;
@@ -57,6 +58,11 @@ export function startNormal(s: BattleState, f: Fighter) {
     const m=CORE_NORMALS[c.route][step-1];
     f.state='attack';f.comboStep=step;f.currentMoveId=m.id;f.stateTimer=0;f.stateDuration=m.duration;
     f.moveHitApplied=false;f.moveSubFlags={};f.queuedAttack=false;f.comboWindow=m.duration+.2;f.vx=f.vy=0;
+    if(c.route==='upper'){
+      if(step===1&&f.z>0)f.vz=Math.max(f.vz,330);
+      else if(step===2)f.vz=Math.max(f.vz,260);
+    }
+    else if(c.route==='lower'&&f.z>2)f.vz=Math.min(f.vz,-500);
     const o=getOpponent(s,f.id);if(Math.abs(o.x-f.x)<165&&Math.abs(o.y-f.y)<48){f.facing=o.x>=f.x?1:-1;f.y+=(o.y-f.y)*.1;}
     audio.playSfx('slash');return;
   }
@@ -72,6 +78,12 @@ export function startNormal(s: BattleState, f: Fighter) {
 }
 export function updateNormal(s: BattleState, f: Fighter) {
   const m=normalMove(f); if(!m)return;
+  const core=f.core;
+  if(core?.route==='upper'&&f.comboStep===1&&f.stateTimer>=.05&&!f.moveSubFlags.takeoff){f.moveSubFlags.takeoff=true;f.vz=Math.max(f.vz,590);}
+  if(core?.route==='upper'&&f.comboStep===3&&f.stateTimer>=.07&&!f.moveSubFlags.dive){f.moveSubFlags.dive=true;f.vz=-500;}
+  if(core?.route==='middle'&&f.comboStep===4&&f.stateTimer>=.055&&f.stateTimer<.25){
+    const o=getOpponent(s,f.id);f.vx=(o.x-f.x)*f.facing>70?f.facing*610:f.facing*150;
+  }
   for(let i=0;i<m.motion.length;i++) {
     const e=m.motion[i],key=`motion${i}`;
     if(f.stateTimer+1e-8>=e.at&&!f.moveSubFlags[key]){ f.moveSubFlags[key]=true; f.vx=f.facing*e.speed; }
@@ -83,11 +95,11 @@ export function updateNormal(s: BattleState, f: Fighter) {
     const target=getOpponent(s,f.id);
     const airborne=target.z>1 || target.state==='launched';
     const landed=applyHit(s,{
-      ownerId:f.id,moveId:m.id,x:f.x+f.facing*e.reach*.62,y:f.y,z:airborne?Math.min(90,target.z+30):34,
-      rx:e.reach*.64,ry:e.depth,rz:74,damage:e.damage,hitstun:f.core?.62:.45,
+      ownerId:f.id,moveId:m.id,x:f.x+f.facing*e.reach*.62,y:f.y,z:core?(core.route==='lower'?f.z+16:f.z+40):airborne?Math.min(90,target.z+30):34,
+      rx:e.reach*.64,ry:e.depth,rz:core?.route==='lower'?38:74,damage:e.damage,hitstun:f.core?.62:.45,
       knockX:f.facing*((f.core?f.comboStep===CORE_NORMALS[f.core.route].length:f.comboStep===5)?105:20),knockZ:f.core?(e.lift<0?e.lift:airborne?Math.max(230,e.lift):e.lift):airborne?350:e.lift,
       sweepGround:e.sweep,protectionAdd:e.protection,orbGain:0,
-      hitstop:f.comboStep===5?.05:.025,trauma:f.comboStep===5?.25:.09,
+      hitstop:core?(f.comboStep===CORE_NORMALS[core.route].length?.026:.012):f.comboStep===5?.05:.025,trauma:f.comboStep===5?.25:.09,
       reaction:e.reaction,vfxColor:f.charId==='naruto'?'#fcd66e':'#bcdfff',
       isFinisher:f.comboStep===5&&target.hp<45,
     });

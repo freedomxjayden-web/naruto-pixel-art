@@ -24,6 +24,7 @@ import {
 import { preloadAllSpriteSheets } from './render/spriteSheet';
 import { preloadMoveArt } from './render/moveArt';
 import { preloadCoreArt } from './render/coreSprites';
+import { preloadCoreEffects } from './render/coreEffects';
 import { renderStage } from './render/stage';
 import { renderParticlesAndOverlay, renderProjectile } from './render/vfx';
 import { BattleHudController } from './ui/battleHud';
@@ -80,7 +81,7 @@ class NarutoPixelGameApp {
     this.uiLayer = document.getElementById('ui-layer')!;
     this.modalLayer = document.getElementById('modal-layer')!;
 
-    await Promise.all([preloadAllAssets(), preloadAllSpriteSheets(), preloadMoveArt(),CORE_PREVIEW?preloadCoreArt():Promise.resolve()]);
+    await Promise.all([preloadAllAssets(), preloadAllSpriteSheets(), preloadMoveArt(),CORE_PREVIEW?Promise.all([preloadCoreArt(),preloadCoreEffects()]):Promise.resolve()]);
     this.renderMainMenu();
   }
 
@@ -101,7 +102,7 @@ class NarutoPixelGameApp {
         <div class="screen-backdrop"></div>
 
         <div class="title-header">
-          <div class="title-badge">${CORE_PREVIEW?'鳴人核心預演 V3 · 三路普攻／抓取反擊':'V2.2 動作與技能測試 · 完整演出製作中'}</div>
+          <div class="title-badge">${CORE_PREVIEW?'鳴人核心 V4 · 真騰空／低蹲掃地／圖片特效':'V2.2 動作與技能測試 · 完整演出製作中'}</div>
           ${CORE_PREVIEW?'<nav class="review-nav"><a href="../core-review.html">本版驗收說明</a><a href="../lab/?v=2.1">上一版</a><a href="../../../">原有首頁</a></nav>':location.pathname.includes('/lab/') ? '<nav class="review-nav"><a href="../?v=2.2">重製進度／美術驗收</a><a href="../../../">原有版本</a></nav>':''}
           <h1 class="game-title">火影像素格鬥 · 終結之谷最終戰</h1>
           <p class="game-subtitle">${CORE_PREVIEW?'新繪像素動作已接入 · 組合技與全屏演出尚未重製':'新繪基本動作逐組接入；技能及全屏演出仍包含參考素材'}</p>
@@ -230,7 +231,7 @@ class NarutoPixelGameApp {
     this.modalLayer.innerHTML = '';
     this.input.reset();
 
-    this.uiLayer.innerHTML = `<div class="battle-hud" id="battle-hud"></div><div class="rebuild-notice">${CORE_PREVIEW?'V3 新繪動作｜↑／↓＋J 選路 · K防反 · L尾獸 · E切換｜驗收版':'V2.2 測試｜全屏演出未完成'}</div>`;
+    this.uiLayer.innerHTML = `<div class="battle-hud" id="battle-hud"></div><div class="rebuild-notice">${CORE_PREVIEW?'V4｜↑＋J 騰空 · ↓＋J 低蹲掃地 · K防反 · L尾獸 · E切換':'V2.2 測試｜全屏演出未完成'}</div>`;
     const hudEl = document.getElementById('battle-hud')!;
     this.hud = new BattleHudController(hudEl, this.battleState, this.input, {
       onTogglePause: () => this.togglePause(),
@@ -258,13 +259,13 @@ class NarutoPixelGameApp {
     this.battleState.paused = true;
     const isNaruto = this.battleState.p1.charId === 'naruto';
     const html = CORE_PREVIEW&&isNaruto ? `<b>鳴人核心動作驗收 · 新繪像素已接入</b><br/>
-      J：普攻；W／↑＋J上路挑空分身；無上下方向＋J中路體術螺旋丸；S／↓＋J下路黑棒。命中後下一段可轉路。<br/>
+      J：普攻；W／↑＋J真正起跳、空中追打及下擊；無上下方向＋J中路體術螺旋丸；S／↓＋J低重心黑棒掃地。命中後下一段可轉路。<br/>
       K短按：向前突進捉取。按住滿0.3秒進前向防護，擋到後霸體突進抓取連打；未擋到按J或滑普攻，出無霸體派生。抓空有收勢。<br/>
       L短按：當前尾獸技能；按住滿0.3秒蓄勢，可慢移，放手施放。磁遁持丸最多2.1秒自動出招；其他等待放手。<br/>
       E：九喇嘛→守鶴→孫悟空→穆王。切換保留L剩餘冷卻。<br/>
       U替身、O秘卷、H通靈。兩個新組合技及新奧義動畫本輪未接入；I沿用舊參考奧義。<br/>
       練習場可近身重置、讓對手出拳、慢放、逐格及顯示判定。<br/>
-      <small>尺寸、霸體、抓取與冷卻屬本作測試規則；人物採新繪關鍵幀，分層能量與部分補間仍為程式效果。</small>` : `<b>短按／長按300ms放手／由技能滑到普攻</b><br/>
+      <small>尺寸、霸體、抓取與冷卻屬本作測試規則；人物與忍術效果採獨立新繪PNG，程式控制幀序、位置及判定。</small>` : `<b>短按／長按300ms放手／由技能滑到普攻</b><br/>
       ${isNaruto ? 'K：影分身螺旋丸／大玉螺旋丸／查克拉手臂<br/>L：熔遁螺旋手裏劍／磁遁螺旋丸／沸遁怪力' : 'K：草薙劍千鳥／千鳥銳槍／千鳥流<br/>L：加具土命／須佐炎遁箭／天手力追斬'}<br/>
       鍵盤滑普攻：按住K或L再按J。觸控滑出按鈕取消。<br/>
       <b>組合技：</b>K+L在120ms內同按，或兩技能互滑；E亦可快捷施放。需兩技就緒、2奧義點，兩技冷卻18秒；鳴人命中後抓取段不可替，佐助分段留替身窗口。<br/>

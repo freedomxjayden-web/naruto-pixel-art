@@ -3,6 +3,7 @@ import { normalMove } from '../characters/normalMoves';
 import type { Fighter } from '../engine/types';
 import { coreArtFrame } from './coreSprites';
 import { drawAnchoredFrame } from './spriteSheet';
+import { drawCoreEffect } from './coreEffects';
 
 type Point=[number,number];
 interface Pose {hip:Point; shoulder:Point; head:Point; elbows:[Point,Point];hands:[Point,Point];knees:[Point,Point];feet:[Point,Point]}
@@ -83,16 +84,6 @@ function rig(ctx:CanvasRenderingContext2D,p:Pose,alpha=1){
  for(let i=0;i<3;i++)disk(ctx,p.shoulder[0]-7+i*7,p.shoulder[1]+9,2.4,ink);
  ctx.restore();
 }
-function energy(ctx:CanvasRenderingContext2D,p:Point,r:number,color:string,shuriken:boolean,time:number,dark=false){
- disk(ctx,p[0],p[1],r+3,'#eefaff');disk(ctx,p[0],p[1],r,color);
- disk(ctx,p[0]-r*.1,p[1],r*.65,dark?'#251c41':'#f7fcff');
- ctx.save();ctx.translate(p[0],p[1]);ctx.rotate(time*13);ctx.strokeStyle=color;ctx.lineWidth=3;
- if(shuriken)for(let i=0;i<4;i++){
-  ctx.rotate(Math.PI/2);ctx.fillStyle='#e5f9ff';ctx.beginPath();ctx.moveTo(0,-4);ctx.lineTo(r*2.1,-2);ctx.lineTo(r*.65,5);ctx.closePath();ctx.fill();
- }
- ctx.strokeStyle='#d9faff';ctx.beginPath();ctx.arc(0,0,r*.84,0,Math.PI*1.5);ctx.stroke();ctx.restore();
-}
-
 /** Local animation study: procedural poses, explicitly not final generated pixel artwork. */
 export function renderNarutoCore(ctx:CanvasRenderingContext2D,f:Fighter,camX:number):boolean{
  const c=f.core;if(!c)return false;
@@ -137,13 +128,11 @@ export function renderNarutoCore(ctx:CanvasRenderingContext2D,f:Fighter,camX:num
  const heldBall=(c.mode==='charge'||c.mode==='beast')&&f.state==='skill2'&&c.beast!==3;
  const visible=heldStaff||heldBall?5:c.mode==='guard'?3:6;
  for(let i=0;i<visible;i++){
-  const a=-2.6+i*.42;disk(ctx,-18+Math.cos(a)*29,-65+Math.sin(a)*36,5,'#d3ac65');disk(ctx,-18+Math.cos(a)*29,-65+Math.sin(a)*36,4,'#141827');
+  const a=-2.6+i*.42;drawCoreEffect(ctx,'orb',(f.animTime*7)%4,-18+Math.cos(a)*29,-65+Math.sin(a)*36,12);
  }
  if(clone){ctx.save();ctx.translate(78,-23);ctx.scale(-.85,.85);ctx.globalAlpha*=.65;if(art)drawAnchoredFrame(ctx,art.frame,112);else rig(ctx,attackPose('kick'));ctx.restore();}
- if(f.state==='attack'&&c.route==='upper'&&(!art||f.comboStep===3)){
-  const end:Point=kind==='upper'?v(65,-95-strength*35):kind==='slam'?v(94,-96+strength*65):v(84,-82);
-  line(ctx,[-7,-76],[29,-76], '#eaa344',15);line(ctx,[29,-76],end,'#ffdc76',12);
-  ctx.fillStyle='#ffe49b';ctx.fillRect(pixel(end[0]-8),pixel(end[1]-7),18,15);
+ if(f.state==='attack'&&c.route==='upper'&&f.comboStep===3){
+  drawCoreEffect(ctx,'arm',t*15,48,-70,100,55,.65);
  }
  if(art)drawAnchoredFrame(ctx,art.frame,112);else rig(ctx,p);
  if(heldStaff&&!art){
@@ -154,7 +143,7 @@ export function renderNarutoCore(ctx:CanvasRenderingContext2D,f:Fighter,camX:num
   line(ctx,a,b,'#e5c26b',7);line(ctx,a,b,'#121624',4);
  }
  if(c.mode==='guard'&&f.state==='skill1')for(let i=0;i<3;i++){
-  disk(ctx,50+i*5,-97+i*22,8,'#ffe3a2');disk(ctx,50+i*5,-97+i*22,6,'#101320');
+  drawCoreEffect(ctx,'orb',(f.animTime*8)%4,50+i*5,-97+i*22,19);
  }
  if(heldBall){
   const release=c.charged?.4:.29,show=c.mode==='charge'||t<(c.beast===1?.385:release);
@@ -163,14 +152,12 @@ export function renderNarutoCore(ctx:CanvasRenderingContext2D,f:Fighter,camX:num
    const hand=art?.hand??(c.beast===1?p.hands[1]:p.hands[0]);
    const r=c.beast===1?13:c.charged?20+clamp(c.chargeTime/1.2)*8:16;
    const center:Point=c.beast===1?[hand[0]+7,hand[1]-3]:[hand[0],hand[1]-r-3];
-   energy(ctx,center,r,color,c.beast!==1,f.animTime,c.beast===0);
-   if(c.beast===1){ctx.fillStyle='#342d1b';for(let i=0;i<4;i++)ctx.fillRect(pixel(hand[0]-7+i*4),pixel(hand[1]-r*1.5+(i%2)*5),2,4);}
+   drawCoreEffect(ctx,c.beast===0?'bijuu':c.beast===1?'magnet':'lava',(f.animTime*11)%4,center[0],center[1],r*(c.beast===1?2.7:4));
   }
  }
- if(f.state==='attack'&&c.route==='middle'&&f.comboStep===4&&t<.32){const hand=art?.hand??p.hands[1];energy(ctx,[hand[0]+6,hand[1]],12,'#75d9ff',false,f.animTime);}
+ if(f.state==='attack'&&c.route==='middle'&&f.comboStep===4&&t<.32){const hand=art?.hand??p.hands[1];drawCoreEffect(ctx,'rasengan',(f.animTime*12)%4,hand[0]+6,hand[1],36);}
  if(c.beast===3&&(c.mode==='charge'||c.mode==='beast')&&f.state==='skill2'){
-  ctx.strokeStyle='#e0faff';ctx.lineWidth=3;
-  for(let i=0;i<5;i++){const x=-22+i*11,offset=(f.animTime*66+i*13)%45;ctx.beginPath();ctx.moveTo(x,-30-offset);ctx.lineTo(x-7,-43-offset);ctx.lineTo(x-2,-55-offset);ctx.stroke();}
+  drawCoreEffect(ctx,'steam',(f.animTime*10)%4,0,-45,100,120);
  }
  ctx.restore();
  ctx.save();ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillStyle='#fff2bd';

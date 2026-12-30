@@ -120,6 +120,46 @@
       "row": 22,
       "count": 4,
       "source": "naruto-reactions.png"
+    },
+    "jump": {
+      "row": 23,
+      "count": 4,
+      "source": "naruto-core-air-v4.png"
+    },
+    "air_punch": {
+      "row": 24,
+      "count": 4,
+      "source": "naruto-core-air-v4.png"
+    },
+    "air_kick": {
+      "row": 25,
+      "count": 4,
+      "source": "naruto-core-air-v4.png"
+    },
+    "air_finish": {
+      "row": 26,
+      "count": 4,
+      "source": "naruto-core-air-v4.png"
+    },
+    "low_thrust": {
+      "row": 27,
+      "count": 4,
+      "source": "naruto-core-low-v4.png"
+    },
+    "low_sweep": {
+      "row": 28,
+      "count": 4,
+      "source": "naruto-core-low-v4.png"
+    },
+    "low_press": {
+      "row": 29,
+      "count": 4,
+      "source": "naruto-core-low-v4.png"
+    },
+    "dash_palm": {
+      "row": 30,
+      "count": 4,
+      "source": "naruto-core-low-v4.png"
     }
   },
   "hands": {
@@ -544,9 +584,153 @@
         33,
         -66
       ]
+    ],
+    "jump": [
+      [
+        40,
+        -59
+      ],
+      [
+        94,
+        -82
+      ],
+      [
+        52,
+        -95
+      ],
+      [
+        26,
+        -92
+      ]
+    ],
+    "air_punch": [
+      [
+        38,
+        -65
+      ],
+      [
+        78,
+        -81
+      ],
+      [
+        79,
+        -76
+      ],
+      [
+        39,
+        -63
+      ]
+    ],
+    "air_kick": [
+      [
+        35,
+        -76
+      ],
+      [
+        21,
+        -83
+      ],
+      [
+        65,
+        -55
+      ],
+      [
+        31,
+        -80
+      ]
+    ],
+    "air_finish": [
+      [
+        36,
+        -100
+      ],
+      [
+        48,
+        -24
+      ],
+      [
+        32,
+        -40
+      ],
+      [
+        18,
+        -62
+      ]
+    ],
+    "low_thrust": [
+      [
+        37,
+        -68
+      ],
+      [
+        35,
+        -71
+      ],
+      [
+        58,
+        -46
+      ],
+      [
+        29,
+        -68
+      ]
+    ],
+    "low_sweep": [
+      [
+        40,
+        -33
+      ],
+      [
+        36,
+        -66
+      ],
+      [
+        37,
+        -23
+      ],
+      [
+        39,
+        -33
+      ]
+    ],
+    "low_press": [
+      [
+        35,
+        -66
+      ],
+      [
+        37,
+        -71
+      ],
+      [
+        34,
+        -24
+      ],
+      [
+        29,
+        -69
+      ]
+    ],
+    "dash_palm": [
+      [
+        46,
+        -45
+      ],
+      [
+        64,
+        -54
+      ],
+      [
+        67,
+        -67
+      ],
+      [
+        47,
+        -46
+      ]
     ]
   },
   "generatedImages": true,
   "reviewApproved": true,
-  "reviewScope": "Full body, chroma edges, anchored contact sheets inspected; user acceptance pending."
+  "reviewScope": "Source and keyed contact sheet inspected; player acceptance pending."
 }

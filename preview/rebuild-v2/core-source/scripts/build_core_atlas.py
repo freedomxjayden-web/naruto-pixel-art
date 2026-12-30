@@ -97,6 +97,17 @@ for suffix in ['locomotion','reactions']:
     else:
         for clip,row in [('hitstun',0),('launched',1),('knockdown',2),('wakeup',3)]:add(clip,a[row],scale,name)
 
+# These boards intentionally contain tucked airborne and deep crouching poses.
+# A shared anatomical reference scale preserves their shorter silhouette.
+for name,names in [
+    ('naruto-core-air-v4',['jump','air_punch','air_kick','air_finish']),
+    ('naruto-core-low-v4',['low_thrust','low_sweep','low_press','dash_palm']),
+]:
+    if (ROOT/'images'/f'{name}.png').exists():
+        a=tiles(name,4,4)
+        scale=112/240
+        for row,clip in enumerate(names):add(clip,a[row],scale,name)
+
 atlas=Image.new('RGBA',(CELL[0]*8,CELL[1]*len(clips)))
 meta={'version':3,'cellWidth':256,'cellHeight':192,'anchorX':112,'anchorY':176,'bodyHeight':112,'clips':{},'hands':{},'generatedImages':True,'reviewApproved':False}
 contact=Image.new('RGB',(1024,len(clips)*116),'#101828');draw=ImageDraw.Draw(contact)
