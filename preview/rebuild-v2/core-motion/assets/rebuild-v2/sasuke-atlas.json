@@ -1,0 +1,74 @@
+{
+  "version": 2,
+  "cellWidth": 256,
+  "cellHeight": 192,
+  "anchorX": 96,
+  "anchorY": 176,
+  "bodyHeight": 112,
+  "clips": {
+    "a1": {
+      "row": 0,
+      "count": 8,
+      "source": "sasuke-normals-123.png"
+    },
+    "a2": {
+      "row": 1,
+      "count": 8,
+      "source": "sasuke-normals-123.png"
+    },
+    "a3": {
+      "row": 2,
+      "count": 8,
+      "source": "sasuke-normals-123.png"
+    },
+    "a4": {
+      "row": 3,
+      "count": 8,
+      "source": "sasuke-normals-45.png"
+    },
+    "a5": {
+      "row": 4,
+      "count": 8,
+      "source": "sasuke-normals-45.png"
+    },
+    "idle": {
+      "row": 5,
+      "count": 4,
+      "source": "sasuke-locomotion.png"
+    },
+    "turn": {
+      "row": 6,
+      "count": 4,
+      "source": "sasuke-locomotion.png"
+    },
+    "move": {
+      "row": 7,
+      "count": 8,
+      "source": "sasuke-locomotion.png"
+    },
+    "hitstun": {
+      "row": 8,
+      "count": 4,
+      "source": "sasuke-reactions.png"
+    },
+    "launched": {
+      "row": 9,
+      "count": 4,
+      "source": "sasuke-reactions.png"
+    },
+    "knockdown": {
+      "row": 10,
+      "count": 4,
+      "source": "sasuke-reactions.png"
+    },
+    "wakeup": {
+      "row": 11,
+      "count": 4,
+      "source": "sasuke-reactions.png"
+    }
+  },
+  "newDrawing": true,
+  "review": "New generated keyframes locally keyed, rooted at contact foot. Clip sources retained; not a claim of official frame-perfect reproduction.",
+  "reviewApproved": true,
+  "reviewScope": "Full-body contact sheet inspected, dark trousers preserved; local weapon/palette cleanup; player acceptance pending."
+}

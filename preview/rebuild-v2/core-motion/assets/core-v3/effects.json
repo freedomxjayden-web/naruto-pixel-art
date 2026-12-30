@@ -1,0 +1,47 @@
+{
+  "clips": {
+    "rasengan": {
+      "row": 0,
+      "count": 4,
+      "source": "naruto-core-effects-v4.png"
+    },
+    "bijuu": {
+      "row": 1,
+      "count": 4,
+      "source": "naruto-core-effects-v4.png"
+    },
+    "lava": {
+      "row": 2,
+      "count": 4,
+      "source": "naruto-core-effects-v4.png"
+    },
+    "magnet": {
+      "row": 3,
+      "count": 4,
+      "source": "naruto-core-effects-v4.png"
+    },
+    "impact": {
+      "row": 4,
+      "count": 4,
+      "source": "naruto-core-effects-v4.png"
+    },
+    "steam": {
+      "row": 5,
+      "count": 4,
+      "source": "naruto-core-effects-v4.png"
+    },
+    "orb": {
+      "row": 6,
+      "count": 4,
+      "source": "naruto-core-effects-v4.png"
+    },
+    "arm": {
+      "row": 7,
+      "count": 4,
+      "source": "naruto-core-effects-v4.png"
+    }
+  },
+  "generatedArtwork": true,
+  "reviewApproved": true,
+  "reviewScope": "Source and keyed contact sheet inspected; player acceptance pending."
+}
