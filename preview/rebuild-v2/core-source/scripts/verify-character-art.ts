@@ -14,6 +14,8 @@ import { startNormal, updateNormal, NORMAL_MOVES } from '../src/characters/norma
 import type { FighterState, Projectile } from '../src/engine/types';
 import { preloadCoreArt, coreArtFrame } from '../src/render/coreSprites';
 import { CORE_NORMALS } from '../src/characters/normalMoves';
+import { coreReleaseAt, CORE_BODY_SCALE } from '../src/characters/narutoCore';
+import { haloLag } from '../src/render/corePreview';
 import { preloadCoreEffects, drawCoreEffect } from '../src/render/coreEffects';
 
 const root = process.cwd();
@@ -69,9 +71,9 @@ async function main() {
   let statesChecked = 0;
   for (const f of [state.p1, state.p2]) {
     const set = getCharacterSprites(f.charId)!;
-    assert(set && set.a1.length === 5 && set.wakeup.length === 5);
-    for (const frames of Object.values(set)) if (Array.isArray(frames)) {
-      for (const frame of frames) assert.deepEqual([frame.anchorX, frame.anchorY, frame.bodyHeight], [80,148,104]);
+    assert(set && [5,8].includes(set.a1.length) && [4,5].includes(set.wakeup.length));
+    for (const [name,frames] of Object.entries(set)) if (Array.isArray(frames) && name!=='rebuiltClips') {
+      for (const frame of frames) assert.deepEqual([frame.anchorX, frame.anchorY, frame.bodyHeight],set.rebuiltClips?.includes(name)?[96,176,112]:[80,148,104]);
     }
     for (const facing of [-1, 1] as const) for (const name of [
       'idle','move','attack','skill1','skill2','subskill','ultimate','hitstun','launched','knockdown','wakeup','dead',
@@ -91,7 +93,9 @@ async function main() {
     const idle = drawing.at(-1)!.args.slice(1);
     drawing.length = 0;
     drawAnchoredFrame(ctx, set.ultimate[3]);
-    assert.deepEqual(drawing.at(-1)!.args.slice(1), idle);
+    const ult=drawing.at(-1)!.args.slice(1);
+    assert(Math.abs(idle[1]+set.idle[0].anchorY*(104/set.idle[0].bodyHeight!))<1,'idle world floor stays anchored');
+    assert(Math.abs(ult[1]+set.ultimate[3].anchorY*(104/set.ultimate[3].bodyHeight!))<1,'world floor stays anchored across mixed atlases');
   }
 
   // Check the real unchanged hit/spawn code against the authored release pose.
@@ -102,7 +106,7 @@ async function main() {
     const contact=NORMAL_MOVES[f.charId][0].hits[0].at;
     f.stateTimer=contact-.001;updateNormal(state,f);assert.equal(f.moveHitApplied,false);
     f.stateTimer=contact;updateNormal(state,f);assert.equal(f.moveHitApplied,true);
-    assert.equal(pickSpriteFrame(getCharacterSprites(f.charId)!,f),getCharacterSprites(f.charId)!.a1[2]);
+    assert.equal(pickSpriteFrame(getCharacterSprites(f.charId)!,f),getCharacterSprites(f.charId)!.a1[getCharacterSprites(f.charId)!.a1.length>=8?4:2]);
   }
   n.state = 'skill1'; n.currentMoveId = 'naruto_s1_hold_magnet'; n.stateDuration = .48;
   n.moveHitApplied = false; n.stateTimer = .1599;
@@ -123,6 +127,18 @@ async function main() {
     drawing.length=0;assert(drawCoreEffect(ctx,name,2,100,100,80));assert.equal(drawing.length,1,'FX must draw the generated image atlas');assert.equal(depth,0);
   }
   const core=createBattleState({mode:'practice',playerChar:'naruto',enemyChar:'sasuke',playerScroll:'bati',enemyScroll:'bati',difficulty:'genin',corePreview:true});
+  {
+    const f=core.p1;f.state='skill2';f.core!.beast=0;f.core!.charged=true;f.core!.mode='charge';
+    f.stateTimer=.6;const charging=coreArtFrame(f)!;assert.equal(charging.index,1);
+    f.core!.mode='beast';f.stateDuration=.82;f.stateTimer=0;assert.equal(coreArtFrame(f)!.index,1,'release never rewinds to guard');
+    f.stateTimer=coreReleaseAt(f);assert.equal(coreArtFrame(f)!.index,2,'open-palm image shares release event');
+    f.stateTimer=.45;assert.equal(coreArtFrame(f)!.name,'throw');assert.equal(coreArtFrame(f)!.index,3,'follow-through stays extended');
+    f.state='idle';f.core!.mode='none';f.animTime=1;haloLag(f);f.x+=8;f.animTime+=1/60;
+    assert(haloLag(f)[0]<0,'halo follows root with a bounded delay');f.x+=300;f.animTime+=1/60;assert.equal(haloLag(f)[0],0,'teleport resets lag');
+    drawing.length=0;renderFighter(ctx,f,0);
+    assert(drawing.length>=11,'body reflection, nine-image halo and actual character are drawn');
+    assert.equal(CORE_BODY_SCALE*112,104,'Naruto display stature matches shared fighter basis');
+  }
   let coreCases=0;
   for(const route of ['upper','middle','lower'] as const)for(let step=0;step<CORE_NORMALS[route].length;step++){
     const f=core.p1,m=CORE_NORMALS[route][step];f.core!.route=route;f.comboStep=step+1;f.state='attack';f.currentMoveId=m.id;f.stateDuration=m.duration;

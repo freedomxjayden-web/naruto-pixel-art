@@ -102,9 +102,9 @@ class NarutoPixelGameApp {
         <div class="screen-backdrop"></div>
 
         <div class="title-header">
-          <div class="title-badge">${CORE_PREVIEW?'鳴人核心 V4 · 真騰空／低蹲掃地／圖片特效':'V2.2 動作與技能測試 · 完整演出製作中'}</div>
+          <div class="title-badge">${CORE_PREVIEW?'核心 V5 · 投擲銜接／黑棒修復／人物層次':'V2.2 動作與技能測試 · 完整演出製作中'}</div>
           ${CORE_PREVIEW?'<nav class="review-nav"><a href="../core-review.html">本版驗收說明</a><a href="../lab/?v=2.1">上一版</a><a href="../../../">原有首頁</a></nav>':location.pathname.includes('/lab/') ? '<nav class="review-nav"><a href="../?v=2.2">重製進度／美術驗收</a><a href="../../../">原有版本</a></nav>':''}
-          <h1 class="game-title">火影像素格鬥 · 終結之谷最終戰</h1>
+          <h1 class="game-title">火影像素格鬥 · 終結之谷・疾風傳對戰</h1>
           <p class="game-subtitle">${CORE_PREVIEW?'新繪像素動作已接入 · 組合技與全屏演出尚未重製':'新繪基本動作逐組接入；技能及全屏演出仍包含參考素材'}</p>
         </div>
 
@@ -231,7 +231,7 @@ class NarutoPixelGameApp {
     this.modalLayer.innerHTML = '';
     this.input.reset();
 
-    this.uiLayer.innerHTML = `<div class="battle-hud" id="battle-hud"></div><div class="rebuild-notice">${CORE_PREVIEW?'V4｜↑＋J 騰空 · ↓＋J 低蹲掃地 · K防反 · L尾獸 · E切換':'V2.2 測試｜全屏演出未完成'}</div>`;
+    this.uiLayer.innerHTML = `<div class="battle-hud" id="battle-hud"></div><div class="rebuild-notice">${CORE_PREVIEW?'V5｜↑＋J 騰空 · ↓＋J 黑棒掃地 · K防反 · L尾獸 · E切換':'V2.2 測試｜全屏演出未完成'}</div>`;
     const hudEl = document.getElementById('battle-hud')!;
     this.hud = new BattleHudController(hudEl, this.battleState, this.input, {
       onTogglePause: () => this.togglePause(),

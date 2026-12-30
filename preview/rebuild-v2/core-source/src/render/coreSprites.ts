@@ -1,15 +1,16 @@
 import type { Fighter } from '../engine/types';
 import { normalMove } from '../characters/normalMoves';
+import { coreReleaseAt } from '../characters/narutoCore';
 import type { SpriteFrame } from './spriteSheet';
 
 const clips=new Map<string,SpriteFrame[]>();
 let hands:Record<string,[number,number][]>= {};
 export async function preloadCoreArt(){
  try{
-  const response=await fetch('./assets/core-v3/naruto.json?v=4.1');if(!response.ok)return;
+  const response=await fetch('./assets/core-v3/naruto.json?v=5.1');if(!response.ok)return;
   const meta=await response.json();if(meta.version!==3||meta.reviewApproved!==true)return;
   hands=meta.hands??{};
-  const image=await new Promise<HTMLImageElement|null>(resolve=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>resolve(null);im.src='./assets/core-v3/naruto.png?v=4.1';});
+  const image=await new Promise<HTMLImageElement|null>(resolve=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>resolve(null);im.src='./assets/core-v3/naruto.png?v=5.1';});
   if(!image||meta.cellWidth!==256||meta.cellHeight!==192||meta.anchorX!==112||meta.anchorY!==176||meta.bodyHeight!==112)return;
   for(const [name,value] of Object.entries(meta.clips)){
    const clip=value as {row:number;count:number};
@@ -34,6 +35,7 @@ export function coreArtFrame(f:Fighter):{frame:SpriteFrame;name:string;index:num
  }else if(f.state==='move'){
   name='move';index=Math.floor(f.animTime*13)%8;
  }else if(f.state==='skill1'){
+  if(c.mode==='recoil'){name='hitstun';index=0;}
   if(c.mode==='guard'){name='guard';index=Math.min(3,1+Math.floor(t*7));}
   else if(c.mode==='dash'){name='dash';index=t<.08?0:t<.2?1:2;}
   else if(c.mode==='grapple'){
@@ -45,7 +47,15 @@ export function coreArtFrame(f:Fighter):{frame:SpriteFrame;name:string;index:num
   name=c.beast===1?(c.mode==='charge'?'magnet':'dash_palm'):c.beast===3?'boil':c.charged?'throw_large':'throw';
   if(c.mode==='charge')index=1;
   else if(c.beast===3&&c.charged){name=t<.4?'punch':t<.65?'elbow':'finish';index=t<.25?1:t<.4?2:t<.49?1:t<.65?2:t<.78?1:2;}
-  else {const at=c.beast===1?.32:c.beast===3?.25:c.charged?.4:.29;index=t<at*.5?0:t<at?1:t<at+.08?2:3;}
+  else {
+   const at=c.beast===1?.32:c.beast===3?.25:coreReleaseAt(f);
+   index=t<at*.5?0:t<at?1:t<at+.08?2:3;
+   if(c.charged&&(c.beast===0||c.beast===2)){
+    // Release starts at the raised-hand pose already held during charging.
+    index=t<at?1:t<at+.16?2:3;
+    if(t>=at+.16&&t<f.stateDuration-.1){name='throw';index=3;}
+   }
+  }
  }else if(f.state==='hitstun'){name='hitstun';index={high:0,body:1,low:2,slash:3}[f.reaction];}
  else if(f.state==='launched'){name='launched';index=f.vz>150?0:f.vz>0?1:f.vz> -200?2:3;}
  else if(f.state==='knockdown'||f.state==='dead'){name='knockdown';index=f.state==='dead'?3:Math.min(3,Math.floor(t/Math.max(.1,f.stateDuration)*4));}

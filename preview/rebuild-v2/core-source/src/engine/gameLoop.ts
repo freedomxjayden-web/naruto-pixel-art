@@ -289,7 +289,7 @@ export class BattleSimulation {
     if (state.config.mode === 'practice') {
       if (state.practice.infiniteOrbs) {
         state.p1.orbs = 4;
-        state.p1.truthOrbs = 6;
+        state.p1.truthOrbs = state.p1.core?9:6;
         state.p1.eyePower = 100;
       }
       if (state.practice.noSubCd) {
@@ -503,11 +503,12 @@ export class BattleSimulation {
 
     // Naruto 6 Truth-Seeking Orb regeneration + Meditation Clone
     if (f.charId === 'naruto') {
-      if (f.truthOrbs < 6) {
+      const maxTruthOrbs=f.core?9:6;
+      if (f.truthOrbs < maxTruthOrbs) {
         f.truthOrbRegenTimer += dt;
         if (f.truthOrbRegenTimer >= 2.5) {
           f.truthOrbRegenTimer = 0;
-          f.truthOrbs = Math.min(6, f.truthOrbs + 1);
+          f.truthOrbs = Math.min(maxTruthOrbs, f.truthOrbs + 1);
         }
       }
       if (f.meditationClone) {
@@ -801,6 +802,13 @@ export class BattleSimulation {
         });
 
         if (didHit) {
+          if(state.config.corePreview&&p.id.startsWith('core_projectile_')){
+            // A projectile impact keeps its own energy silhouette rather than
+            // disappearing into the ordinary orange melee spark.
+            state.particles.push({x:p.x,y:p.y,z:p.z,vx:0,vy:0,vz:0,size:(p.visualWidth??100)*1.15,
+              color:p.color,alpha:1,life:0,maxLife:.32,
+              kind:p.kind==='super_bijuu_shuriken'?'core_bijuu_burst':'core_lava_burst'});
+          }
           p.hitsRemaining -= 1;
           p.hitTimer = p.hitInterval;
           if (p.orbOnHit) p.orbGranted = true;

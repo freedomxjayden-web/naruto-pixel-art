@@ -55,7 +55,7 @@ export function renderProjectile(ctx: CanvasRenderingContext2D, p: Projectile, c
 
   if(p.id.startsWith('core_projectile_')){
     const dark=p.kind==='super_bijuu_shuriken';
-    drawCoreEffect(ctx,dark?'bijuu':'lava',(p.life*16)%4,0,0,p.radiusX*2.8);
+    drawCoreEffect(ctx,dark?'bijuu':'lava',(p.life*16)%4,0,0,p.visualWidth??p.radiusX*2.8);
     ctx.restore();return;
   }
 
@@ -278,7 +278,11 @@ export function renderParticlesAndOverlay(ctx: CanvasRenderingContext2D, state: 
 
     ctx.save();
     ctx.globalAlpha = Math.max(0, ratio * pt.alpha);
-    if(pt.kind==='core_impact'||pt.kind==='core_steam'){
+    if(pt.kind==='core_bijuu_burst'||pt.kind==='core_lava_burst'){
+      const progress=pt.life/pt.maxLife,size=pt.size*(1+progress*.65);
+      drawCoreEffect(ctx,pt.kind==='core_bijuu_burst'?'bijuu':'lava',progress*12%4,sx,sy,size);
+      if(progress>.3)drawCoreEffect(ctx,'impact',Math.min(3,(progress-.3)*5),sx,sy,size*1.15);
+    } else if(pt.kind==='core_impact'||pt.kind==='core_steam'){
       drawCoreEffect(ctx,pt.kind==='core_impact'?'impact':'steam',pt.life/pt.maxLife*4,sx,sy,pt.size,pt.size);
     } else if(state.config.corePreview){
       // Legacy summon/scroll particles also use the bitmap burst in this preview.

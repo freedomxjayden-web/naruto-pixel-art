@@ -9,7 +9,7 @@ export interface NarutoCore {
   route: NormalRoute;
   queuedRoute: NormalRoute;
   beast: 0 | 1 | 2 | 3;
-  mode: 'none' | 'guard' | 'dash' | 'grapple' | 'charge' | 'beast';
+  mode: 'none' | 'guard' | 'recoil' | 'dash' | 'grapple' | 'charge' | 'beast';
   charged: boolean;
   armored: boolean;
   chargeTime: number;
@@ -237,6 +237,7 @@ export interface HitSpec {
 }
 
 export interface Projectile {
+  visualWidth?: number;
   id: string;
   ownerId: 'p1' | 'p2';
   kind:
@@ -318,7 +319,7 @@ export interface Particle {
   life: number;
   maxLife: number;
   gravity?: number;
-  kind?: 'pixel' | 'ring' | 'slash' | 'smoke' | 'spark' | 'flame' | 'lightning' | 'core_impact' | 'core_steam';
+  kind?: 'pixel' | 'ring' | 'slash' | 'smoke' | 'spark' | 'flame' | 'lightning' | 'core_impact' | 'core_steam' | 'core_bijuu_burst' | 'core_lava_burst';
   angle?: number;
 }
 

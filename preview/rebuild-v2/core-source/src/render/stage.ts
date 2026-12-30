@@ -11,6 +11,15 @@ export function renderStage(ctx: CanvasRenderingContext2D, state: BattleState) {
   // Draw the Nano Banana 16-bit Final Valley panorama
   const stageImg = getAsset('stage_final_valley');
   ctx.drawImage(stageImg, -camX, 0, ARENA_WIDTH, VIEW_HEIGHT);
+  if(state.config.corePreview){
+    // Local atmospheric grading: keep the original panorama, lower distant
+    // statue contrast before foreground fighters are drawn.
+    const haze=ctx.createLinearGradient(0,65,0,385);
+    haze.addColorStop(0,'rgba(101,128,151,0.12)');
+    haze.addColorStop(.7,'rgba(126,153,166,0.27)');
+    haze.addColorStop(1,'rgba(126,153,166,0)');
+    ctx.fillStyle=haze;ctx.fillRect(0,65,VIEW_WIDTH,320);
+  }
 
   // Subtle fighting-game readability vignette
   const vGrad = ctx.createLinearGradient(0, 0, 0, VIEW_HEIGHT);

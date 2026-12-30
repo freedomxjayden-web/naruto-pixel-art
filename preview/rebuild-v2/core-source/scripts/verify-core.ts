@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createBattleState, BattleSimulation, resetRound } from '../src/engine/gameLoop';
 import { InputManager } from '../src/engine/input';
 import { applyHit, trySubstitution } from '../src/engine/combat';
-import { controlNarutoCore, coreDash } from '../src/characters/narutoCore';
+import { controlNarutoCore, coreDash, coreThrowOrigin, coreReleaseAt, CORE_BODY_SCALE } from '../src/characters/narutoCore';
 import { startNormal, CORE_NORMALS, normalMove } from '../src/characters/normalMoves';
 import { renderNarutoCore } from '../src/render/corePreview';
 import type { NormalRoute } from '../src/engine/types';
@@ -14,6 +14,20 @@ const make=()=>{
 function setup(){const s=make(),sim=new BattleSimulation(),input=new InputManager();return {s,sim,input};}
 function run(a:ReturnType<typeof setup>,seconds:number,rate=60){for(let i=0;i<Math.ceil(seconds*rate);i++)a.sim.step(a.s,a.input,1/rate);}
 const incoming=(s:ReturnType<typeof make>,fromFront=true,grab=false)=>applyHit(s,{ownerId:'p2',moveId:'test_attack',x:s.p1.x+(fromFront?20:-20),y:s.p1.y,z:35,rx:35,ry:25,rz:60,damage:40,hitstun:.4,knockX:0,knockZ:0,protectionAdd:0,isGrab:grab,breakArmor:grab});
+// Nine initial orbs remain a single pool through live guard/charge states.
+{
+ const a=setup();assert.equal(a.s.p1.truthOrbs,9);a.input.beginPress('skill1');run(a,.35);
+ assert.equal(a.s.p1.truthOrbs,9);assert.equal(a.s.p1.core!.mode,'guard');
+ incoming(a.s);assert.equal(a.s.p1.core!.mode,'recoil');run(a,.12);assert(['dash','grapple'].includes(a.s.p1.core!.mode));assert.equal(a.s.p1.invincibleTimer,0);
+}
+// A charged release uses the raised hand, and owns a distinct expanding bitmap burst.
+{
+ const a=setup();a.s.p2.x=1100;a.input.triggerAction('skill2',true);
+ run(a,.2);assert.equal(a.s.projectiles.length,0);run(a,.04);assert.equal(a.s.projectiles.length,1);
+ const p=a.s.projectiles[0],origin=coreThrowOrigin(a.s.p1);
+ assert(Math.abs(p.z-origin.z)<.01);assert(p.x>=origin.x&&p.x-origin.x<35);assert.equal(p.visualWidth,132*CORE_BODY_SCALE);
+ a.s.p2.x=p.x+30;run(a,.05);assert(a.s.particles.some(p=>p.kind==='core_bijuu_burst'),'projectile retains its own energy explosion');
+}
 
 // Actual input route selection, own lengths and no contact before the event.
 for(const [y,route,count] of [[-1,'upper',3],[0,'middle',4],[1,'lower',3]] as const){
@@ -69,7 +83,7 @@ for(const [y,hits] of [[0,4],[-1,3],[1,3]]){
 // Front guard blocks, rewards armored grab; back and grab break the defense without fake invulnerability.
 {
  const a=setup();a.input.beginPress('skill1');run(a,.35);assert.equal(a.s.p1.core!.mode,'guard');
- const hp=a.s.p1.hp;assert(!incoming(a.s));assert.equal(a.s.p1.hp,hp);assert.equal(a.s.p1.core!.mode,'dash');assert(a.s.p1.superArmorTimer>0);assert.equal(a.s.p1.invincibleTimer,0);
+ const hp=a.s.p1.hp;assert(!incoming(a.s));assert.equal(a.s.p1.hp,hp);assert.equal(a.s.p1.core!.mode,'recoil');assert(a.s.p1.superArmorTimer>0);assert.equal(a.s.p1.invincibleTimer,0);
  run(a,1.3);assert(a.s.p2.hp<900);assert.equal(a.s.p2.grabbedBy,null);
  for(const [front,grab] of [[false,false],[true,true]]){
   const b=setup();b.input.beginPress('skill1');run(b,.35);assert(incoming(b.s,front,grab));assert(b.s.p1.hp<1000);assert.equal(b.s.p1.state,'hitstun');

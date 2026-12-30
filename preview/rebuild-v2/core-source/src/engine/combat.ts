@@ -336,7 +336,7 @@ export function applyHit(state: BattleState, spec: HitSpec): boolean {
   }
 
   audio.playSfx(spec.sfx ?? (finalDamage >= 55 ? 'heavyHit' : 'lightHit'));
-  spawnHitParticles(
+  if(!(state.config.corePreview&&spec.moveId.startsWith('core_projectile_')))spawnHitParticles(
     state,
     target.x,
     target.y,

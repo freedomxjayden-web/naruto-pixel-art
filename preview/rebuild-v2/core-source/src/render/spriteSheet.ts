@@ -82,12 +82,12 @@ async function loadPolishedSprites(charId: 'naruto' | 'sasuke'): Promise<Charact
 
 async function applyRebuiltSprites(charId: 'naruto'|'sasuke', fallback: CharacterSpriteSet): Promise<CharacterSpriteSet> {
   try {
-    const response=await fetch(`./assets/rebuild-v2/${charId}-atlas.json`);
+    const response=await fetch(`./assets/rebuild-v2/${charId}-atlas.json?v=5.1`);
     if(!response.ok)return fallback;
     const meta=await response.json() as {reviewApproved?:boolean;version:number;cellWidth:number;cellHeight:number;anchorX:number;anchorY:number;bodyHeight:number;clips:Record<string,{row:number;count:number}>};
     // Extraction candidates must pass visual review; a saved PNG is not approval.
     if(meta.reviewApproved!==true||meta.version!==2||meta.cellWidth!==256||meta.cellHeight!==192||meta.bodyHeight!==112)return fallback;
-    const image=await loadImage(`./assets/rebuild-v2/${charId}-atlas.png`);if(!image)return fallback;
+    const image=await loadImage(`./assets/rebuild-v2/${charId}-atlas.png?v=5.1`);if(!image)return fallback;
     const next={...fallback,rebuiltClips:[] as string[]};
     const allowed=['idle','move','turn','a1','a2','a3','a4','a5','hitstun','launched','knockdown','wakeup'];
     for(const [name,clip] of Object.entries(meta.clips)){

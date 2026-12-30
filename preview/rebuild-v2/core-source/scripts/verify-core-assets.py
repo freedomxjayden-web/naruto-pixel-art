@@ -27,3 +27,15 @@ for row in range(8):
         assert b and b[0]>0 and b[1]>0 and b[2]<256 and b[3]<256
         if row in [1,6]:assert sum(a>0 and r<75 and g<75 and bb<90 for r,g,bb,a in tile.get_flattened_data())>500,'preserve dark energy core'
 print('PASS 32 generated FX frames: isolated alpha, no clipping, preserved dark cores.')
+rod_row=meta['clips']['low_thrust']['row']
+rod=im.crop((512,rod_row*192,768,(rod_row+1)*192))
+assert sum(rod.getpixel((x,y))[3]>0 and max(rod.getpixel((x,y))[:3])<125 for x in range(200,239) for y in range(125,143))>55,'extended black staff must survive keying'
+sroot=Path('public/assets/rebuild-v2');sm=json.loads((sroot/'sasuke-atlas.json').read_text());assert sm['reviewApproved']
+simage=Image.open(sroot/'sasuke-atlas.png').convert('RGBA');sframes=0
+for name,clip in sm['clips'].items():
+    for col in range(clip['count']):
+        tile=simage.crop((col*256,clip['row']*192,(col+1)*256,(clip['row']+1)*192));b=tile.getbbox()
+        assert b and b[0]>=0 and b[2]<=256 and b[3]==176,(name,col,'Sasuke clipping')
+        assert sum(a>0 and max(r,g,bb)<115 for r,g,bb,a in tile.get_flattened_data())>75,(name,col,'dark limbs retained')
+        sframes+=1
+print(f'PASS restored staff protrusion and {sframes} Sasuke full-body frames.')

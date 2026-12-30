@@ -1,7 +1,7 @@
 """Extract reviewed new sprite sheets; original generated PNGs remain untouched."""
 from pathlib import Path
 from PIL import Image, ImageDraw
-from collections import deque
+from collections import deque, Counter
 from statistics import median
 import json
 R=Path('output/imagegen/rebuild-v2');O=Path('public/assets/rebuild-v2');O.mkdir(exist_ok=True)
@@ -9,15 +9,12 @@ P=R/'review';P.mkdir(exist_ok=True)
 N=Image.Resampling.NEAREST
 
 def key(im):
- im=im.convert('RGBA');w,h=im.size;px=im.load();q=deque([(x,0) for x in range(w)]+[(x,h-1) for x in range(w)]+[(0,y) for y in range(h)]+[(w-1,y) for y in range(h)]);seen=set()
- while q:
-  x,y=q.popleft()
-  if (x,y) in seen:continue
-  seen.add((x,y));r,g,b,a=px[x,y]
-  if not(r<34 and g<43 and b<68 and b>g+4 and b>r+10):continue
-  px[x,y]=(0,0,0,0)
-  for xx,yy in [(x-1,y),(x+1,y),(x,y-1),(x,y+1)]:
-   if 0<=xx<w and 0<=yy<h:q.append((xx,yy))
+ im=im.convert('RGBA');bg=Counter(im.convert('RGB').get_flattened_data()).most_common(1)[0][0]
+ # A broad dark-blue key removed Sasuke's trousers. Match the actual backdrop.
+ data=[]
+ for r,g,b,a in im.get_flattened_data():
+  data.append((0,0,0,0) if max(abs(r-bg[0]),abs(g-bg[1]),abs(b-bg[2]))<=9 else (r,g,b,a))
+ im.putdata(data)
  return im
 
 def bands(im,cols,rows):
@@ -82,7 +79,19 @@ def frame(tile,scale):
 all_meta={}
 for char in ['naruto','sasuke']:
  clips={};sources={}
- def add(name,tiles,scale,source):clips[name]=[frame(t,scale) for t in tiles];sources[name]=source
+ def add(name,tiles,scale,source):
+  normalized=[frame(t,scale) for t in tiles]
+  if char=='sasuke':
+   # Lighten only the existing low-saturation lilac shirt palette; leave dark
+   # hair/trousers, saturated purple rope and warm skin untouched.
+   for tile in normalized:
+    recolored=[]
+    for r,g,b,a in tile.get_flattened_data():
+     if a and 75<r<205 and 70<g<205 and b>r and b>g and max(r,g,b)-min(r,g,b)<58:
+      value=min(228,round((r+g+b)/3*.78+64));recolored.append((value-5,value-2,value+3,a))
+     else:recolored.append((r,g,b,a))
+    tile.putdata(recolored)
+  clips[name]=normalized;sources[name]=source
  path=R/'images'/f'{char}-normals-123.png'
  if path.exists():
   rows=4 if char=='naruto' else 3;tiles=bands(Image.open(path),8,rows)

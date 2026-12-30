@@ -21,8 +21,12 @@ def keyed(path):
     magenta=bg[0]>180 and bg[1]<90 and bg[2]>180
     data=[]
     for r,g,b,a in im.get_flattened_data():
-        remove=(r>g+38 and b>g+38 and abs(r-b)<100) if magenta else max(abs(r-bg[0]),abs(g-bg[1]),abs(b-bg[2]))<=9
-        data.append((0,0,0,0) if remove else (r,g,b,a))
+        remove=(min(r,b)>150 and g<min(r,b)*.6 and abs(r-b)<100) if magenta else max(abs(r-bg[0]),abs(g-bg[1]),abs(b-bg[2]))<=9
+        if remove:data.append((0,0,0,0))
+        elif magenta and r>g+45 and b>g+45 and abs(r-b)<80 and r>90:
+            # Despill low-intensity magenta fringes without deleting dark rods.
+            data.append((min(r,g+20),g,min(b,g+30),a))
+        else:data.append((r,g,b,a))
     im.putdata(data)
     return im
 
@@ -107,6 +111,21 @@ for name,names in [
         a=tiles(name,4,4)
         scale=112/240
         for row,clip in enumerate(names):add(clip,a[row],scale,name)
+
+# The generated rod tips cross nominal cell edges and became a one-pixel
+# fragment after reduction. Restore the physical shaft in the PNG, under the
+# existing hands/body. This is a local weapon cleanup, not a runtime FX line.
+staff_paths={
+ 'low_thrust':[((78,148),(202,125)),((80,142),(210,132)),((106,137),(240,130)),((80,157),(208,139))],
+ 'low_sweep':[((72,156),(202,143)),((36,146),(169,158)),((101,158),(241,147)),((73,160),(207,151))],
+ 'low_press':[((79,108),(190,57)),((85,101),(190,49)),((76,96),(230,173)),((75,158),(207,149))],
+}
+for name,paths in staff_paths.items():
+    if name not in clips:continue
+    for index,(start,end) in enumerate(paths):
+        under=Image.new('RGBA',CELL);d=ImageDraw.Draw(under)
+        d.line([start,end],fill='#59586d',width=5);d.line([start,end],fill='#090b14',width=4)
+        under.alpha_composite(clips[name][index]);clips[name][index]=under
 
 atlas=Image.new('RGBA',(CELL[0]*8,CELL[1]*len(clips)))
 meta={'version':3,'cellWidth':256,'cellHeight':192,'anchorX':112,'anchorY':176,'bodyHeight':112,'clips':{},'hands':{},'generatedImages':True,'reviewApproved':False}

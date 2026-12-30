@@ -10,11 +10,20 @@ export const CORE_BEASTS=[
  {name:'孫悟空',skill:'熔遁手裏劍',color:'#fb783e'},
  {name:'穆王',skill:'沸遁怪力',color:'#d4f7ff'},
 ] as const;
+export const CORE_BODY_SCALE=104/112;
+export function coreReleaseAt(f:Fighter){return f.core?.charged?.22:.29;}
+export function coreThrowWidth(f:Fighter){return f.core?.charged?132:92;}
+/** Authored palm of the actual release frame, in normalized atlas coordinates. */
+export function coreThrowOrigin(f:Fighter){
+ const hand=f.core?.charged?[75,-83]:[45,-87];
+ return {x:f.x+f.facing*hand[0]*CORE_BODY_SCALE,y:f.y,z:f.z+(-hand[1]+coreThrowWidth(f)*.24)*CORE_BODY_SCALE};
+}
 
 export function enableNarutoCore(f:Fighter){
  if(f.charId!=='naruto')return;
  f.core={route:'middle',queuedRoute:'middle',beast:0,mode:'none',charged:false,armored:false,chargeTime:0,ignoreRelease1:false,ignoreRelease2:false,inputVersion:0};
  f.skill1MaxCd=10;f.skill2MaxCd=12;f.subskillMaxCd=.4;f.shieldTimer=0;
+ f.truthOrbs=9;
 }
 const free=(f:Fighter)=>f.state==='idle'||f.state==='move'||f.state==='attack'&&normalCanCancel(f);
 function begin(f:Fighter,id:string,mode:NonNullable<Fighter['core']>['mode'],duration:number){
@@ -33,7 +42,9 @@ export function coreDash(s:BattleState,f:Fighter,armored:boolean,full:boolean){
 export function coreGuardHit(s:BattleState,target:Fighter,sourceX:number,breakArmor=false,ultimate=false){
  if(!target.core||target.core.mode!=='guard'||target.state!=='skill1'||breakArmor||ultimate)return false;
  if((sourceX-target.x)*target.facing<0)return false;
- coreDash(s,target,true,true);return true;
+ begin(target,'core_counter_recoil','recoil',.12);
+ target.core.armored=true;target.core.charged=true;target.superArmorTimer=.24;target.vx=-target.facing*95;
+ return true;
 }
 function startGuard(f:Fighter,live=false){
  begin(f,'core_guard','guard',1.65);f.core!.ignoreRelease1=true;f.skill1Cd=f.skill1MaxCd;
@@ -109,16 +120,17 @@ function projectile(s:BattleState,f:Fighter){
  const c=f.core!,large=c.charged,kind:Projectile['kind']=c.beast===0?'super_bijuu_shuriken':'lava_shuriken';
  const radius=large?57:33;
  s.projectiles.push({id:`core_projectile_${f.id}_${s.timeElapsed}`,ownerId:f.id,kind,
-  x:f.x+f.facing*76,y:f.y,z:96,vx:f.facing*650,vy:0,vz:0,facing:f.facing,
+  ...coreThrowOrigin(f),vx:f.facing*650,vy:0,vz:0,facing:f.facing,
   radiusX:radius,radiusY:28,radiusZ:70,life:0,maxLife:1.45,damage:c.beast===0?(large?155:104):110,
   hitInterval:.2,hitTimer:0,hitsRemaining:1,knockX:f.facing*220,knockZ:230,protectionAdd:19,
   orbOnHit:true,orbGranted:false,sweepGround:false,clashPower:2,color:CORE_BEASTS[c.beast].color,
-  secondaryColor:'#effcff',scale:large?1.5:1,rotation:0});
+  secondaryColor:'#effcff',scale:large?1.5:1,visualWidth:coreThrowWidth(f)*CORE_BODY_SCALE,rotation:0});
 }
 export function updateNarutoCore(s:BattleState,f:Fighter,dt:number){
  const c=f.core;if(!c||!f.currentMoveId.startsWith('core_')||!['skill1','skill2'].includes(f.state))return false;
  const t=f.stateTimer,o=getOpponent(s,f.id);
  const once=(key:string,at:number,fn:()=>void)=>{if(t+1e-8>=at&&!f.moveSubFlags[key]){f.moveSubFlags[key]=true;fn();}};
+ if(c.mode==='recoil'){if(t>=.085)coreDash(s,f,true,true);return true;}
  if(c.mode==='guard'){
   if(t>=1.55){c.mode='none';f.state='idle';f.vx=f.vy=0;}
   return true;
@@ -154,7 +166,7 @@ export function updateNarutoCore(s:BattleState,f:Fighter,dt:number){
   return true;
  }
  if(c.mode==='beast'){
-  if(c.beast===0||c.beast===2){once('release',c.charged?.4:.29,()=>projectile(s,f));}
+  if(c.beast===0||c.beast===2){once('release',coreReleaseAt(f),()=>projectile(s,f));}
   else if(c.beast===1){
    const distance=(o.x-f.x)*f.facing;
    f.vx=t>=.07&&t<.32?f.facing*(distance>72?680:140):0;

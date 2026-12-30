@@ -1,4 +1,4 @@
-import { CORE_BEASTS } from '../characters/narutoCore';
+import { CORE_BEASTS, CORE_BODY_SCALE, coreReleaseAt, coreThrowWidth } from '../characters/narutoCore';
 import { normalMove } from '../characters/normalMoves';
 import type { Fighter } from '../engine/types';
 import { coreArtFrame } from './coreSprites';
@@ -10,6 +10,15 @@ interface Pose {hip:Point; shoulder:Point; head:Point; elbows:[Point,Point];hand
 const v=(x:number,y:number):Point=>[x,y];
 const blend=(a:Point,b:Point,t:number):Point=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
 const clamp=(x:number)=>Math.max(0,Math.min(1,x));
+const halos=new WeakMap<Fighter,{x:number;y:number;z:number;time:number}>();
+/** Small render-only lag, bounded so a teleport never drags the halo across the arena. */
+export function haloLag(f:Fighter):[number,number]{
+ let h=halos.get(f);
+ if(!h||f.animTime<h.time||Math.abs(h.x-f.x)>100){h={x:f.x,y:f.y,z:f.z,time:f.animTime};halos.set(f,h);}
+ if(h.time!==f.animTime){const dt=Math.min(.1,Math.max(0,f.animTime-h.time)),blend=1-Math.exp(-dt*24);
+  h.x+=(f.x-h.x)*blend;h.y+=(f.y-h.y)*blend;h.z+=(f.z-h.z)*blend;h.time=f.animTime;}
+ return [Math.max(-10,Math.min(10,(h.x-f.x)*f.facing/CORE_BODY_SCALE)),Math.max(-8,Math.min(8,(h.y-f.y-h.z+f.z)/CORE_BODY_SCALE))];
+}
 function standing():Pose{return {hip:v(-3,-42),shoulder:v(0,-78),head:v(0,-98),elbows:[v(-18,-64),v(17,-69)],hands:[v(-9,-47),v(22,-84)],knees:[v(-14,-21),v(18,-20)],feet:[v(-22,0),v(29,0)]};}
 function mix(a:Pose,b:Pose,t:number):Pose{return {
  hip:blend(a.hip,b.hip,t),shoulder:blend(a.shoulder,b.shoulder,t),head:blend(a.head,b.head,t),
@@ -120,21 +129,39 @@ export function renderNarutoCore(ctx:CanvasRenderingContext2D,f:Fighter,camX:num
  }else if(f.state==='wakeup'){p=mix(attackPose('sweep'),base,clamp(t/f.stateDuration));}
  ctx.save();ctx.translate(Math.round(f.x-camX),Math.round(f.y));
  ctx.fillStyle='#07101c88';ctx.beginPath();ctx.ellipse(0,2,30,7,0,0,Math.PI*2);ctx.fill();
+ // The core renderer previously returned before the shared water reflection.
+ if(art&&f.z<110){
+  ctx.save();ctx.globalAlpha*=.16*(1-f.z/120);
+  ctx.translate(Math.sin(f.animTime*4)*1.2,5+f.z*.15);
+  ctx.scale(f.facing*CORE_BODY_SCALE,-.28*CORE_BODY_SCALE);
+  drawAnchoredFrame(ctx,art.frame,112);ctx.restore();
+ }
  if(f.superArmorTimer>0){ctx.strokeStyle='#ffeb8e';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,2,36,10,0,0,Math.PI*2);ctx.stroke();}
- ctx.translate(0,-f.z);ctx.scale(f.facing,1);
+ ctx.translate(0,-f.z);ctx.scale(f.facing*CORE_BODY_SCALE,CORE_BODY_SCALE);
  if(f.invincibleTimer>0&&Math.floor(f.animTime*18)%2===0)ctx.globalAlpha=.45;
  // Use the same positions for the halo, staff and held ball; no duplicate orb at an occupied hand.
  const heldStaff=f.state==='attack'&&c.route==='lower';
  const heldBall=(c.mode==='charge'||c.mode==='beast')&&f.state==='skill2'&&c.beast!==3;
- const visible=heldStaff||heldBall?5:c.mode==='guard'?3:6;
+ const guarding=c.mode==='guard'&&f.state==='skill1';
+ const visible=Math.max(0,Math.min(9,f.truthOrbs)-(heldStaff||heldBall?1:guarding?3:0));
+ const lag=haloLag(f);
  for(let i=0;i<visible;i++){
-  const a=-2.6+i*.42;drawCoreEffect(ctx,'orb',(f.animTime*7)%4,-18+Math.cos(a)*29,-65+Math.sin(a)*36,12);
+  const a=Math.PI*.4+(i/8)*Math.PI*1.2;
+  drawCoreEffect(ctx,'orb',(f.animTime*7)%4,-20+Math.cos(a)*40+lag[0],-65+Math.sin(a)*40+lag[1],11);
  }
- if(clone){ctx.save();ctx.translate(78,-23);ctx.scale(-.85,.85);ctx.globalAlpha*=.65;if(art)drawAnchoredFrame(ctx,art.frame,112);else rig(ctx,attackPose('kick'));ctx.restore();}
+ if(clone){
+  const arrival=clamp(t/.09);ctx.save();ctx.translate(78,-23);ctx.scale(-.85,.85);ctx.globalAlpha*=.65*arrival;
+  if(art)drawAnchoredFrame(ctx,art.frame,112);else rig(ctx,attackPose('kick'));
+  if(t<.18)drawCoreEffect(ctx,'steam',Math.min(3,t/.18*4),0,-50,106,132);
+  ctx.restore();
+ }
  if(f.state==='attack'&&c.route==='upper'&&f.comboStep===3){
   drawCoreEffect(ctx,'arm',t*15,48,-70,100,55,.65);
  }
  if(art)drawAnchoredFrame(ctx,art.frame,112);else rig(ctx,p);
+ if(c.mode==='dash'&&f.state==='skill1'&&t>.055&&t<.35){
+  drawCoreEffect(ctx,'arm',Math.min(2,t/.2*3),43,-72,91,38);
+ }
  if(heldStaff&&!art){
   const h=p.hands[1];let a:Point,b:Point;
   if(kind==='sweep'){a=[h[0]-43,h[1]+3];b=[h[0]+45,h[1]-3];}
@@ -146,13 +173,13 @@ export function renderNarutoCore(ctx:CanvasRenderingContext2D,f:Fighter,camX:num
   drawCoreEffect(ctx,'orb',(f.animTime*8)%4,50+i*5,-97+i*22,19);
  }
  if(heldBall){
-  const release=c.charged?.4:.29,show=c.mode==='charge'||t<(c.beast===1?.385:release);
+  const release=coreReleaseAt(f),show=c.mode==='charge'||t<(c.beast===1?.385:release);
   if(show){
    const color=CORE_BEASTS[c.beast].color;
    const hand=art?.hand??(c.beast===1?p.hands[1]:p.hands[0]);
-   const r=c.beast===1?13:c.charged?20+clamp(c.chargeTime/1.2)*8:16;
-   const center:Point=c.beast===1?[hand[0]+7,hand[1]-3]:[hand[0],hand[1]-r-3];
-   drawCoreEffect(ctx,c.beast===0?'bijuu':c.beast===1?'magnet':'lava',(f.animTime*11)%4,center[0],center[1],r*(c.beast===1?2.7:4));
+   const width=c.beast===1?35:coreThrowWidth(f)*(c.mode==='charge'?.72+.28*clamp(c.chargeTime/1.2):1);
+   const center:Point=c.beast===1?[hand[0]+7,hand[1]-3]:[hand[0],hand[1]-width*.24];
+   drawCoreEffect(ctx,c.beast===0?'bijuu':c.beast===1?'magnet':'lava',(f.animTime*11)%4,center[0],center[1],width);
   }
  }
  if(f.state==='attack'&&c.route==='middle'&&f.comboStep===4&&t<.32){const hand=art?.hand??p.hands[1];drawCoreEffect(ctx,'rasengan',(f.animTime*12)%4,hand[0]+6,hand[1],36);}
