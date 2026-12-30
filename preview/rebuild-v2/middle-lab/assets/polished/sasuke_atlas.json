@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "cellWidth": 192,
+  "cellHeight": 160,
+  "anchorX": 80,
+  "anchorY": 148,
+  "bodyHeight": 104,
+  "clips": {
+    "idle": 0,
+    "move": 1,
+    "a1": 2,
+    "a2": 3,
+    "a3": 4,
+    "a4": 5,
+    "a5": 6,
+    "skill1": 7,
+    "skill2": 8,
+    "subskill": 9,
+    "ultimate": 10,
+    "hitstun": 11,
+    "launched": 12,
+    "knockdown": 13,
+    "wakeup": 14
+  }
+}
